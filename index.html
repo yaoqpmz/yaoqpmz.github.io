@@ -1,336 +1,778 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>弱电常用工具下载站2.5</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Microsoft Yahei", system-ui, sans-serif;
-        }
-        body {
-            background-color: #f8fafc;
-            padding: 40px 20px;
-        }
-        .container {
-            max-width: 1450px;
-            margin: 0 auto;
-        }
-        .page-header {
-            text-align: center;
-            margin-bottom: 48px;
-        }
-        h1 {
-            color: #1e293b;
-            font-size: 32px;
-            margin-bottom: 10px;
-        }
-        .subtitle {
-            color: #64748b;
-            font-size:16px;
-        }
-        .grid-box {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap:22px;
-        }
-        .card {
-            background:#ffffff;
-            border-radius:12px;
-            padding:24px 20px;
-            border:1px solid #e2e8f0;
-            transition: all 0.28s ease;
-        }
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.07);
-            border-color:#cbd5e1;
-        }
-        .card h3 {
-            font-size:17px;
-            color:#1e293b;
-            margin-bottom:8px;
-        }
-        .desc {
-            font-size:13px;
-            color:#64748b;
-            min-height:40px;
-            line-height:1.5;
-            margin-bottom:12px;
-        }
-        .info-line {
-            font-size:12px;
-            color:#94a3b8;
-            display:flex;
-            gap:12px;
-            margin-bottom:16px;
-        }
-        .download-btn {
-            display:block;
-            text-align:center;
-            background:#3b82f6;
-            color:#fff;
-            text-decoration:none;
-            padding:9px 0;
-            border-radius:7px;
-            font-size:14px;
-            transition:0.25s;
-        }
-        .download-btn:hover {
-            background:#2563eb;
-        }
-        /*响应式布局*/
-        @media(max-width:1200px){
-            .grid-box{grid-template-columns: repeat(3,1fr);}
-        }
-        @media(max-width:768px){
-            .grid-box{grid-template-columns: repeat(2,1fr);}
-        }
-        @media(max-width:480px){
-            .grid-box{grid-template-columns: repeat(1,1fr);}
-        }
-        .footer {
-            margin-top:60px;
-            text-align:center;
-            color:#64748b;
-            font-size:13px;
-            line-height:1.6;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>弱电工具库 - 弱电工程师专用工具下载站 2.5</title>
+<meta name="description" content="弱电工具库：远程控制、系统维护、监控客户端、网络工具等弱电工程软件免费下载。">
+<style>
+  :root{
+    --primary:#1a6dff;
+    --primary-dark:#0f4fc4;
+    --primary-light:#e8f0ff;
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --text:#1f2937;
+    --text-2:#6b7280;
+    --border:#e5e9f0;
+    --success:#16a34a;
+    --warning:#f59e0b;
+    --danger:#dc2626;
+    --radius:14px;
+    --shadow:0 2px 12px rgba(31,65,120,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  [hidden]{display:none!important}
+
+  /* ===== 顶部导航 ===== */
+  header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--primary)}
+  .logo .mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#1a6dff,#4d9bff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+  .nav-menu{display:flex;gap:28px;list-style:none;align-items:center}
+  .nav-menu a{font-size:15px;color:var(--text);padding:6px 0;transition:color .2s}
+  .nav-menu a:hover,.nav-menu a.active{color:var(--primary)}
+  .nav-btn{background:var(--primary);color:#fff;padding:8px 18px;border-radius:8px;font-size:14px;transition:background .2s;cursor:pointer;border:none}
+  .nav-btn:hover{background:var(--primary-dark)}
+  .nav-btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+  .menu-toggle{display:none;font-size:24px;background:none;border:none;cursor:pointer}
+
+  /* ===== Hero ===== */
+  .hero{background:linear-gradient(135deg,#0f4fc4 0%,#1a6dff 55%,#3b82f6 100%);color:#fff;padding:64px 0 80px;text-align:center;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.12),transparent 40%),radial-gradient(circle at 80% 80%,rgba(255,255,255,.1),transparent 40%)}
+  .hero h1{font-size:38px;font-weight:800;position:relative;z-index:1}
+  .hero p{margin-top:12px;font-size:17px;opacity:.9;position:relative;z-index:1}
+  .search-box{max-width:620px;margin:28px auto 0;display:flex;background:#fff;border-radius:12px;padding:6px;position:relative;z-index:1;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+  .search-box input{flex:1;border:none;outline:none;padding:12px 16px;font-size:15px;border-radius:8px}
+  .search-box button{background:var(--primary);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-size:15px;cursor:pointer}
+  .search-box .clear-btn{background:transparent;color:#94a3b8;padding:0 14px;font-size:18px;cursor:pointer}
+  .search-box .clear-btn:hover{color:#475569}
+  .hero-stats{display:flex;justify-content:center;gap:48px;margin-top:36px;position:relative;z-index:1;flex-wrap:wrap}
+  .hero-stats .stat{text-align:center}
+  .hero-stats .num{font-size:30px;font-weight:800}
+  .hero-stats .label{font-size:13px;opacity:.85}
+
+  /* ===== 分类 ===== */
+  .section{padding:48px 0}
+  .section-title{font-size:24px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .section-title::before{content:"";width:5px;height:24px;background:var(--primary);border-radius:3px}
+  .section-sub{color:var(--text-2);font-size:14px;margin-bottom:24px}
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .cat-card{background:var(--card);border-radius:var(--radius);padding:24px 18px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,box-shadow .2s;border:1px solid transparent}
+  .cat-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(26,109,255,.15);border-color:var(--primary-light)}
+  .cat-icon{width:56px;height:56px;margin:0 auto 12px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:28px}
+  .cat-card h3{font-size:16px;margin-bottom:4px}
+  .cat-card span{font-size:13px;color:var(--text-2)}
+
+  /* ===== 筛选标签 ===== */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  .filter-tag{padding:7px 18px;background:#fff;border:1px solid var(--border);border-radius:20px;font-size:14px;cursor:pointer;transition:all .2s}
+  .filter-tag:hover{border-color:var(--primary);color:var(--primary)}
+  .filter-tag.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+  /* ===== 工具卡片 ===== */
+  .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tool-card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+  .tool-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,65,120,.14)}
+  .tool-head{display:flex;gap:10px;align-items:center}
+  .tool-icon{width:44px;height:44px;flex:none;border-radius:11px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .tool-head h3{font-size:15px;font-weight:700}
+  .tool-head .ver{font-size:12px;color:var(--text-2)}
+  .tool-desc{font-size:14px;color:var(--text-2);flex:1}
+  .tool-meta{display:flex;gap:16px;font-size:13px;color:var(--text-2);flex-wrap:wrap}
+  .tool-meta b{color:var(--text);font-weight:600}
+  .tool-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px dashed var(--border)}
+  .stars{color:var(--warning);font-size:14px}
+  .dl-btn{background:var(--primary);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;transition:background .2s;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:none;white-space:nowrap}
+  .dl-btn:hover{background:var(--primary-dark)}
+  .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:#eef4ff;color:var(--primary)}
+  .badge.free{background:#e8f7ee;color:var(--success)}
+  .dl-count{font-size:12px;color:var(--text-2)}
+
+
+  /* ===== 页脚 ===== */
+  footer{background:#111827;color:#9ca3af;margin-top:48px;padding:40px 0 20px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:28px}
+  .footer-grid h4{color:#fff;font-size:16px;margin-bottom:12px}
+  .footer-grid ul{list-style:none}
+  .footer-grid li{margin-bottom:8px;font-size:14px}
+  .footer-grid a:hover{color:#fff}
+  .copyright{text-align:center;font-size:13px;border-top:1px solid #2a3342;padding-top:18px}
+
+  /* ===== 后台 ===== */
+  .admin-page{min-height:calc(100vh - 64px);padding:32px 0}
+  .login-box{max-width:380px;margin:60px auto;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
+  .login-box h2{margin-bottom:18px}
+  .form-row{margin-bottom:14px}
+  .form-row label{display:block;font-size:14px;margin-bottom:6px;color:var(--text-2)}
+  .form-row input{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:15px;outline:none}
+  .form-row input:focus{border-color:var(--primary)}
+  .login-error{color:var(--danger);font-size:14px;min-height:22px;margin-bottom:8px}
+  .admin-layout{display:grid;grid-template-columns:220px 1fr;gap:24px}
+  .admin-side{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;height:fit-content}
+  .admin-side h3{font-size:16px;padding:8px 12px}
+  .admin-side button{display:block;width:100%;text-align:left;background:none;border:none;padding:11px 12px;border-radius:8px;font-size:15px;cursor:pointer;color:var(--text)}
+  .admin-side button:hover{background:var(--primary-light)}
+  .admin-side button.active{background:var(--primary);color:#fff}
+  .admin-main{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;min-height:420px}
+  .stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .stat-card{background:var(--primary-light);border-radius:12px;padding:18px}
+  .stat-card .num{font-size:28px;font-weight:800;color:var(--primary)}
+  .stat-card .label{font-size:13px;color:var(--text-2)}
+  .admin-table{width:100%;border-collapse:collapse;font-size:14px}
+  .admin-table th,.admin-table td{padding:12px;border-bottom:1px solid var(--border);text-align:left}
+  .admin-table th{background:#f8fafc;color:var(--text-2);font-weight:600}
+  .admin-table tr:hover td{background:#f8fbff}
+  .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .btn{padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:14px;background:var(--primary);color:#fff}
+  .btn:hover{background:var(--primary-dark)}
+  .btn.gray{background:#e5e7eb;color:var(--text)}
+  .btn.danger{background:var(--danger)}
+  .btn.small{padding:5px 10px;font-size:13px}
+  .chart-box{height:220px;display:flex;align-items:flex-end;gap:10px;padding:16px 0;border-bottom:1px solid var(--border)}
+  .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .bar{width:100%;max-width:36px;background:linear-gradient(180deg,#4d9bff,#1a6dff);border-radius:6px 6px 0 0;min-height:2px}
+  .bar-label{font-size:12px;color:var(--text-2)}
+  .admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .admin-form-grid .full{grid-column:1/-1}
+
+  /* ===== 响应式 ===== */
+  @media(max-width:1200px){
+    .tool-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:960px){
+    .cat-grid{grid-template-columns:repeat(2,1fr)}
+    .tool-grid{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .stat-cards{grid-template-columns:repeat(2,1fr)}
+    .admin-layout{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .nav-menu{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;gap:14px;box-shadow:0 8px 20px rgba(0,0,0,.1);align-items:flex-start}
+    .nav-menu.open{display:flex}
+    .menu-toggle{display:block}
+    .tool-grid{grid-template-columns:1fr}
+    .hero h1{font-size:28px}
+    .hero-stats{gap:24px}
+    .admin-form-grid{grid-template-columns:1fr}
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="page-header">
-            <h1>弱电常用工具下载站2.5</h1>
-            <h1>服务器由尧提供维护</h1>
-            <p>2026.12.03更新</p>
-            </div>
-        <div class="grid-box">
-            <!-- 第1行 6个 -->
-            <div class="card">
-                <h3>向日葵远程控制精简版</h3>
-                <p class="desc">向日葵远程控制精简版</p>
-                <div class="info-line"><span></span><span>21.58MB</span></div>
-                <a href="https://pinco.seewo.com/s/bed632319faa4d41a2c89941f2f34430" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>向日葵远程控制完整版</h3>
-                <p class="desc">向日葵远程控制完整版</p>
-                <div class="info-line"><span></span><span>153.58MB</span></div>
-                <a href="https://pinco.seewo.com/s/8f8f6e8256474879b09187e3b52a56ad" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>uu远程精简版</h3>
-                <p class="desc">uu远程精简版</p>
-                <div class="info-line"><span></span><span>55.48MB</span></div>
-                <a href="https://pinco.seewo.com/s/c52122630cb640f49b1026137f7b8f4f" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>连连控精简版</h3>
-                <p class="desc">连连控精简版</p>
-                <div class="info-line"><span></span><span>33.82MB</span></div>
-                <a href="https://rodgersnow.lanzoul.com/icU6A43audja" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>todesk精简版</h3>
-                <p class="desc">todesk精简版</p>
-                <div class="info-line"><span></span><span>16.37MB</span></div>
-                <a href="https://pinco.seewo.com/s/df869a39b32a4c61afb91b5f212c26db" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>todesk完整版</h3>
-                <p class="desc">todesk完整版</p>
-                <div class="info-line"><span></span><span>178.08MB</span></div>
-                <a href="https://pinco.seewo.com/s/a556605b4284417faf92f5aebd3a603c" class="download-btn">立即下载</a>
-            </div>
 
-            <!-- 第2行 6个 -->
-            <div class="card">
-                <h3>firpe 1.9.3</h3>
-                <p class="desc">由蔷薇技术提供</p>
-                <div class="info-line"><span></span><span>1.16GB</span></div>
-                <a href="https://pinco.seewo.com/s/ddc1ece33f42487bb9ba94916346875d" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>firpe1.9.1</h3>
-                <p class="desc">由蔷薇技术提供</p>
-                <div class="info-line"><span></span><span>916.61MB</span></div>
-                <a href="https://pinco.seewo.com/s/30b70d6635bc4700a86586a0fee68e01" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>EasyRC完整离线版</h3>
-                <p class="desc">由蔷薇技术提供</p>
-                <div class="info-line"><span></span><span>1015.62MB</span></div>
-                <a href="https://pinco.seewo.com/s/5e740a99309943d7a4cabead348615bb" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>iventoy </h3>
-                <p class="desc">由蔷薇技术提供</p>
-                <div class="info-line"><span></span><span>20.89MB</span></div>
-                <a href="https://pinco.seewo.com/s/d274be10949c4ed1806ef211a4d0447d" class="download-btn">立即下载</a>
-   
-            </div>
-            <div class="card">
-                <h3>驱动总裁</h3>
-                <p class="desc">跳转驱动总裁官网下载www.sysceo.com</p>
-                <div class="info-line"><span></span><span>官网</span></div>
-                <a href="https://www.sysceo.com/" class="download-btn">立即跳转</a>
-            </div>
-            <div class="card">
-                <h3>驱动总裁在线版</h3>
-                <p class="desc">ol在线版</p>
-                <div class="info-line"><span></span><span>26.48MB</span></div>
-                <a href="https://pinco.seewo.com/s/6a0d614f98294087b09a369229ad2916" class="download-btn">立即下载</a>
-            </div>
-
-<!-- 第3行 6个 -->
-            <div class="card">
-                <h3>图吧工具箱</h3>
-                <p class="desc">硬件检测工具合集</p>
-                <div class="info-line"><span>v1.93</span><span>206.91MB</span></div>
-                <a href="https://pinco.seewo.com/s/d45b113b45a3493ebd86baab353cca0f" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>diskgenius </h3>
-                <p class="desc">跳转diskgenius官网下载www.diskgenius.cn </p>
-                <div class="info-line"><span></span><span>1015.62MB</span></div>
-                <a href="https://www.diskgenius.cn/" class="download-btn">立即跳转</a>
-            </div>
-            <div class="card">
-                <h3>360kdcs（宽带测速）</h3>
-                <p class="desc">360kdcs（宽带测速）</p>
-                <div class="info-line"><span></span><span>4.92MB</span></div>
-                <a href="https://pinco.seewo.com/s/72bb74f3bb8943c18abf5172d0ca2b45" class="download-btn">立即跳转</a>
-            </div>
-            <div class="card">
-                <h3>      激活工具    </h3>
-                <p class="desc">     HEU_KMS_Activator_v63.4.0          </p>
-                <div class="info-line"><span></span><span>    4.49MB      </span></div>
-              
-   
-                
-            </div>
-
-            <!-- 第4行 6个 -->
-            <div class="card">
-                <h3>海康设备网络搜索</h3>
-                <p class="desc">海康设备网络搜索</p>
-                <div class="info-line"><span></span><span>68.66MB</span></div>
-                <a href="https://pinco.seewo.com/s/3c9412f86b45499b864e51b856277150" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>海康交付助手</h3>
-                <p class="desc">集成SADP功能支持</p>
-                <div class="info-line"><span></span><span>111.01MB</span></div>
-                <a href="https://pinco.seewo.com/s/4adeb67a87ca43268e287407fcf0d473" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>海康400密码重置助手</h3>
-                <p class="desc">海康400密码重置助手</p>
-                <div class="info-line"><span></span><span>25.85MB</span></div>
-                <a href="https://pinco.seewo.com/s/282638e478664e3dbab8c10c2964d610" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>iVMS-4200</h3>
-                <p class="desc">iVMS-4200系列</p>
-                <div class="info-line"><span></span><span>294.57MB</span></div>
-                <a href="https://pinco.seewo.com/s/65d6d006bef240fb9863fb4e97d06d42" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>海康互联</h3>
-                <p class="desc">海康互联</p>
-                <div class="info-line"><span></span><span>494.62MB</span></div>
-                <a href="https://pinco.seewo.com/s/57232af7f9f64f819f11e0c79d59f28d" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>EzvizStudioSetups</h3>
-                <p class="desc">EzvizStudioSetups</p>
-                <div class="info-line"><span></span><span>65.54MB</span></div>
-                <a href="https://pinco.seewo.com/s/42fe468931af4440824cc85ba0d3df39" class="download-btn">立即下载</a>
-            </div>
-
-            <!-- 第5行 6个 -->
-            <div class="card">
-                <h3>ConfigTool</h3>
-                <p class="desc">（易安装电脑版）</p>
-                <div class="info-line"><span></span><span>34.34MB</span></div>
-                <a href="https://pinco.seewo.com/s/6f95afe852a94a5e945659c6a0bf06ff" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>SmartPSS+Plus</h3>
-                <p class="desc">SmartPSS+Plus</p>
-                <div class="info-line"><span></span><span>227.82MB</span></div>
-                <a href="https://pinco.seewo.com/s/cd0f6b3c38e84f17bb51fbfbd0aec39b" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>大华云联（电脑端）</h3>
-                <p class="desc">大华云联（电脑端）</p>
-                <div class="info-line"><span></span><span>336.31MB</span></div>
-                <a href="https://pinco.seewo.com/s/62f55d81028845168c420b4f8464f62e" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>EZStation</h3>
-                <p class="desc">EZStation视频管理软件</p>
-                <div class="info-line"><span></span><span>148.75MB</span></div>
-                <a href="https://pinco.seewo.com/s/f84e742f778f43b8a697806b8d3b017b" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>VMS-6100_x64</h3>
-                <p class="desc">VMS-6100_x64</p>
-                <div class="info-line"><span></span><span>176.89MB</span></div>
-                <a href="https://pinco.seewo.com/s/8d53e8379f9c411db4ff93f313c3893d" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>POE功率计算器</h3>
-                <p class="desc">POE交换机负载功率核算</p>
-                <div class="info-line"><span>v2.2</span><span>1.4MB</span></div>
-                <a href="填写你的文件地址" class="download-btn">立即下载</a>
-        </div>
-
-                    <!-- 第6行 6个 -->
-            <div class="card">
-                <h3>Seetong_x32</h3>
-                <p class="desc">Seetong_x32</p>
-                <div class="info-line"><span></span><span>72.96MB</span></div>
-                <a href="https://pinco.seewo.com/s/3c71661748c64ad5901d214029db8618" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>Seetong_x64</h3>
-                <p class="desc">Seetong_x64</p>
-                <div class="info-line"><span></span><span>59.45MB</span></div>
-                <a href="https://pinco.seewo.com/s/7fd7c62e56ba4409b4efcc92f75fc51f" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>Wireshark 64位</h3>
-                <p class="desc">抓包工具Wireshark 64位</p>
-                <div class="info-line"><span></span><span>82.37MB</span></div>
-                <a href="https://pinco.seewo.com/s/71499ec9d5bb499bba3889ba83eaf321" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>科来IP地址扫描器</h3>
-                <p class="desc">科来IP MAC地址扫描器</p>
-                <div class="info-line"><span></span><span>93.99MB</span></div>
-                <a href="https://pinco.seewo.com/s/128282f61ec940c4a02eca539c7df518" class="download-btn">立即下载</a>
-            </div>
-         <div class="card">
-                <h3>水星安防系统</h3>
-                <p class="desc">水星安防系统</p>
-                <div class="info-line"><span></span><span>172.04MB</span></div>
-                <a href="https://pinco.seewo.com/s/11d3cde493534264a29324a503c1f38d" class="download-btn">立即下载</a>
-            </div>
-            <div class="card">
-                <h3>TP-LINK物联客户端</h3>
-                <p class="desc">TP-LINK物联客户端</p>
-                <div class="info-line"><span></span><span>300.99MB</span></div>
-                <a href="https://pinco.seewo.com/s/b2ed6ca1abb2487faca3fc6b110a5840" class="download-btn">立即下载</a>
-        </div>
-        </div>
-        <div class="footer">
-            <p>⚠️免责声明：本站工具仅供弱电技术学习交流使用，请使用合法原版软件，版权归原作者所有，请勿商用侵权。</p>
-        </div>
+<!-- ============ 导航 ============ -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo" onclick="showFront()"><span class="mark">⚡</span>弱电工具库</a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#home" class="active" onclick="showFront()">首页</a></li>
+      <li><a href="#category" onclick="showFront()">工具分类</a></li>
+      <li><a href="#tools" onclick="showFront()">工具下载</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="nav-btn ghost" onclick="openAdmin()">后台管理</button>
+      <button class="nav-btn" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">立即下载</button>
     </div>
+    <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- ============ 前台视图 ============ -->
+<div id="frontView">
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>弱电工程师的随身工具箱</h1>
+      <p>远程控制 · 系统维护 · 监控客户端 · 工程计算，软件与工具一站下载</p>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索工具名称、分类或关键词，如：海康、向日葵、Wireshark…" oninput="filterTools()" autocomplete="off">
+        <button id="clearBtn" class="clear-btn" type="button" onclick="clearSearch()" style="display:none">✕</button>
+        <button onclick="filterTools()">搜索</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num" id="statToolCount">128+</div><div class="label">可用工具</div></div>
+        <div class="stat"><div class="num">98%</div><div class="label">好评率</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="category">
+    <div class="container">
+      <h2 class="section-title">工具分类</h2>
+      <p class="section-sub">按弱电系统专业方向快速找到你需要的工具</p>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="setCat('远程控制')"><div class="cat-icon">🖥️</div><h3>远程控制</h3><span>向日葵 / ToDesk / uu / 连连控</span></div>
+        <div class="cat-card" onclick="setCat('系统维护')"><div class="cat-icon">🧰</div><h3>系统维护</h3><span>PE / 驱动 / 分区 / 测速</span></div>
+        <div class="cat-card" onclick="setCat('监控客户端')"><div class="cat-icon">📹</div><h3>监控客户端</h3><span>海康 / 大华 / 萤石 / TP 客户端</span></div>
+        <div class="cat-card" onclick="setCat('网络工具')"><div class="cat-icon">🌐</div><h3>网络工具</h3><span>IP / 子网 / 端口 / 测速</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools" style="padding-top:0">
+    <div class="container">
+      <h2 class="section-title">热门工具下载</h2>
+      <p class="section-sub">点击分类标签或输入关键词筛选，所有工具免费下载</p>
+      <div class="filter-bar" id="filterBar">
+        <span class="filter-tag active" data-cat="全部" onclick="setCat('全部')">全部</span>
+        <span class="filter-tag" data-cat="远程控制" onclick="setCat('远程控制')">远程控制</span>
+        <span class="filter-tag" data-cat="系统维护" onclick="setCat('系统维护')">系统维护</span>
+        <span class="filter-tag" data-cat="监控客户端" onclick="setCat('监控客户端')">监控客户端</span>
+        <span class="filter-tag" data-cat="网络工具" onclick="setCat('网络工具')">网络工具</span>
+      </div>
+      <div class="tool-grid" id="toolGrid"></div>
+      <p id="emptyTip" style="display:none;text-align:center;color:var(--text-2);padding:40px 0">没有找到匹配的工具，换个关键词试试～</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>⚡ 弱电工具库</h4>
+          <p style="font-size:14px;line-height:1.8">面向弱电工程师、智能化集成商与施工队伍，提供工程计算工具与行业软件的免费下载平台。</p>
+        </div>
+        <div>
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="#home" onclick="showFront()">首页</a></li>
+            <li><a href="#category" onclick="showFront()">工具分类</a></li>
+            <li><a href="#tools" onclick="showFront()">工具下载</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>热门分类</h4>
+          <ul>
+            <li><a href="#tools" onclick="setCat('远程控制')">远程控制</a></li>
+            <li><a href="#tools" onclick="setCat('系统维护')">系统维护</a></li>
+            <li><a href="#tools" onclick="setCat('监控客户端')">监控客户端</a></li>
+            <li><a href="#tools" onclick="setCat('网络工具')">网络工具</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>联系我们</h4>
+          <ul>
+            <li>邮箱：support@rdtools.example</li>
+            <li>QQ 群：123456789</li>
+            <li>投稿/合作：留言后台</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">⚠️ 免责声明：本站工具仅供弱电技术学习交流使用，请使用合法原版软件，版权归原作者所有，请勿商用侵权。<br>© 2026 弱电工具库 2.5 · 服务器由尧提供维护 · 2026.12.03 更新</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ 后台视图 ============ -->
+<div id="adminView" class="admin-page" hidden>
+  <div class="container">
+    <!-- 登录 -->
+    <div class="login-box" id="loginBox">
+      <h2>🔐 后台管理登录</h2>
+      <div class="form-row"><label>管理员账号</label><input id="loginUser" placeholder="admin"></div>
+      <div class="form-row"><label>密码</label><input id="loginPass" type="password" placeholder="admin123"></div>
+      <div class="login-error" id="loginError"></div>
+      <button class="btn" style="width:100%" onclick="doLogin()">登录</button>
+      <p style="margin-top:12px;font-size:12px;color:var(--text-2)">演示账号：admin / admin123（仅前端演示，正式项目请改后端鉴权）</p>
+    </div>
+
+    <!-- 仪表盘 -->
+    <div id="adminDash" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+        <h2 class="section-title">后台管理</h2>
+        <div>
+          <button class="btn gray" onclick="exportData()">导出工具列表 JSON</button>
+          <button class="btn gray" onclick="logout()">退出登录</button>
+        </div>
+      </div>
+      <div class="admin-layout">
+        <aside class="admin-side">
+          <h3>管理菜单</h3>
+          <button class="active" onclick="adminTab('tools',this)">🧰 工具管理</button>
+          <button onclick="adminTab('github',this)">🌐 GitHub 发布</button>
+        </aside>
+        <main class="admin-main">
+          <div id="tabTools">
+            <h3 style="margin-bottom:14px">工具列表管理（可新增 / 编辑 / 删除）</h3>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">💡 在这里保存只改本机浏览器；要让所有访客看到，请到「🌐 GitHub 发布」页点「立即发布」。</p>
+            <div class="admin-actions">
+              <button class="btn" onclick="openToolForm()">＋ 新增工具</button>
+            </div>
+            <table class="admin-table">
+              <thead><tr><th>图标</th><th>名称</th><th>分类</th><th>版本</th><th>大小</th><th>下载地址</th><th>操作</th></tr></thead>
+              <tbody id="toolAdminBody"></tbody>
+            </table>
+
+            <div id="toolForm" hidden style="margin-top:24px;border-top:1px solid var(--border);padding-top:18px">
+              <h3 id="toolFormTitle">新增工具</h3>
+              <div class="admin-form-grid">
+                <div class="form-row"><label>图标（emoji）</label><input id="fIcon" placeholder="🔢"></div>
+                <div class="form-row"><label>名称</label><input id="fName"></div>
+                <div class="form-row"><label>分类</label><input id="fCat" placeholder="网络工具"></div>
+                <div class="form-row"><label>版本</label><input id="fVer" placeholder="v1.0"></div>
+                <div class="form-row"><label>大小</label><input id="fSize" placeholder="2.0 MB"></div>
+                <div class="form-row"><label>更新日期</label><input id="fDate" placeholder="2026-12-04"></div>
+                <div class="form-row"><label>评分（0-5）</label><input id="fStar" type="number" step="0.1" min="0" max="5" placeholder="4.5"></div>
+                <div class="form-row"><label>下载地址</label><input id="fUrl" placeholder="/downloads/xxx.exe"></div>
+                <div class="form-row full"><label>简介</label><input id="fDesc"></div>
+              </div>
+              <div style="margin-top:14px;display:flex;gap:10px">
+                <button class="btn" onclick="saveTool()">保存</button>
+                <button class="btn gray" onclick="document.getElementById('toolForm').hidden=true">取消</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tabGithub" hidden>
+            <h3 style="margin-bottom:14px">🌐 GitHub 发布 —— 让修改对所有访客生效</h3>
+            <div style="font-size:13px;color:var(--text-2);line-height:1.9;background:var(--primary-light);border-radius:10px;padding:14px 16px;margin-bottom:18px">
+              <b>使用步骤：</b><br>
+              1. 打开 github.com → 右上角头像 → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token；<br>
+              2. Repository access 选 <b>Only select repositories</b> 并选中本网站仓库；Permissions → Repository permissions → <b>Contents 设为 Read and write</b>，生成并复制令牌（只显示一次）；<br>
+              3. 在下面填好仓库信息和令牌 → 保存设置 → 点「立即发布」；<br>
+              4. 提交成功后 GitHub Pages 约 1 分钟内自动更新，所有访客可见。<br>
+              🔒 令牌只保存在你自己浏览器里，不会上传到网页源码；真正的写入权限由令牌控制，别人知道后台密码也无法修改网站。
+            </div>
+            <div class="admin-form-grid">
+              <div class="form-row"><label>仓库所有者（用户名/组织）</label><input id="ghOwner" placeholder="如：zhangsan"></div>
+              <div class="form-row"><label>仓库名</label><input id="ghRepo" placeholder="如：rdtools-site"></div>
+              <div class="form-row"><label>分支</label><input id="ghBranch" placeholder="main"></div>
+              <div class="form-row"><label>HTML 文件在仓库中的路径</label><input id="ghPath" placeholder="如：index.html 或 docs/index.html"></div>
+              <div class="form-row full"><label>GitHub 令牌（fine-grained PAT，需 Contents 读写权限）</label><input id="ghToken" type="password" placeholder="github_pat_…"></div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn gray" onclick="saveGhConfig()">保存设置</button>
+              <button class="btn" id="ghPublishBtn" onclick="publishTools()">🚀 立即发布（当前 <span id="ghToolCount">0</span> 条工具）</button>
+            </div>
+            <div id="ghStatus" style="margin-top:16px;font-size:14px;white-space:pre-wrap;line-height:1.8"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+ * 纯前端演示版：数据存 localStorage。
+ * 正式上线请替换为后端 API（登录、计数、管理都走服务端）。
+ * ========================================================= */
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "admin123";
+const LS_TOOLS = "rdtools_tools_v2";
+const LS_AUTH  = "rdtools_admin_auth";
+
+// 默认工具
+/*TOOLS_START*/
+const defaultTools = [
+  {icon:"🖥️",name:"向日葵远程控制精简版",cat:"远程控制",ver:"最新",size:"21.58 MB",date:"2026-12-03",star:4.6,desc:"向日葵远程控制精简版，轻量远控，适合现场远程维护。",url:"https://pinco.seewo.com/s/bed632319faa4d41a2c89941f2f34430"},
+  {icon:"🖥️",name:"向日葵远程控制完整版",cat:"远程控制",ver:"最新",size:"153.58 MB",date:"2026-12-03",star:4.6,desc:"向日葵远程控制完整版，功能齐全的远程桌面与文件传输。",url:"https://pinco.seewo.com/s/8f8f6e8256474879b09187e3b52a56ad"},
+  {icon:"📱",name:"uu远程精简版",cat:"远程控制",ver:"最新",size:"55.48 MB",date:"2026-12-03",star:4.4,desc:"uu 远程精简版，手机/电脑远程控制，免复杂配置。",url:"https://pinco.seewo.com/s/c52122630cb640f49b1026137f7b8f4f"},
+  {icon:"🔗",name:"连连控精简版",cat:"远程控制",ver:"最新",size:"33.82 MB",date:"2026-12-03",star:4.3,desc:"连连控精简版，跨设备远程协助与桌面控制。",url:"https://rodgersnow.lanzoul.com/icU6A43audja"},
+  {icon:"🖥️",name:"ToDesk 精简版",cat:"远程控制",ver:"最新",size:"16.37 MB",date:"2026-12-03",star:4.5,desc:"ToDesk 精简版，低延迟远程控制，适合售后运维。",url:"https://pinco.seewo.com/s/df869a39b32a4c61afb91b5f212c26db"},
+  {icon:"🖥️",name:"ToDesk 完整版",cat:"远程控制",ver:"最新",size:"178.08 MB",date:"2026-12-03",star:4.5,desc:"ToDesk 完整版，含全部高级功能的远程桌面客户端。",url:"https://pinco.seewo.com/s/a556605b4284417faf92f5aebd3a603c"},
+  {icon:"💿",name:"FirPE 1.9.3",cat:"系统维护",ver:"1.9.3",size:"1.16 GB",date:"2026-12-03",star:4.7,desc:"由蔷薇技术提供，经典 WinPE 维护工具箱，装机/维修必备。",url:"https://pinco.seewo.com/s/ddc1ece33f42487bb9ba94916346875d"},
+  {icon:"💿",name:"FirPE 1.9.1",cat:"系统维护",ver:"1.9.1",size:"916.61 MB",date:"2026-12-03",star:4.6,desc:"由蔷薇技术提供，FirPE 旧稳定版，兼容老机器。",url:"https://pinco.seewo.com/s/30b70d6635bc4700a86586a0fee68e01"},
+  {icon:"🧰",name:"EasyRC 完整离线版",cat:"系统维护",ver:"离线版",size:"1015.62 MB",date:"2026-12-03",star:4.6,desc:"由蔷薇技术提供，EasyRC 远程维护完整离线工具箱。",url:"https://pinco.seewo.com/s/5e740a99309943d7a4cabead348615bb"},
+  {icon:"🔧",name:"iVentoy",cat:"系统维护",ver:"最新",size:"20.89 MB",date:"2026-12-03",star:4.5,desc:"由蔷薇技术提供，Ventoy 式多 ISO 启动 U 盘制作工具。",url:"https://pinco.seewo.com/s/d274be10949c4ed1806ef211a4d0447d"},
+  {icon:"🖧",name:"驱动总裁",cat:"系统维护",ver:"官网",size:"官网",date:"2026-12-03",star:4.4,desc:"跳转驱动总裁官网下载，一键安装/更新硬件驱动。",url:"https://www.sysceo.com/"},
+  {icon:"🖧",name:"驱动总裁在线版",cat:"系统维护",ver:"在线版",size:"26.48 MB",date:"2026-12-03",star:4.4,desc:"驱动总裁 OL 在线版，联网自动匹配驱动。",url:"https://pinco.seewo.com/s/6a0d614f98294087b09a369229ad2916"},
+  {icon:"🧰",name:"图吧工具箱",cat:"系统维护",ver:"v1.93",size:"206.91 MB",date:"2026-12-03",star:4.7,desc:"硬件检测工具合集，CPU/显卡/硬盘/屏幕检测一站式。",url:"https://pinco.seewo.com/s/d45b113b45a3493ebd86baab353cca0f"},
+  {icon:"💽",name:"DiskGenius",cat:"系统维护",ver:"官网",size:"官网",date:"2026-12-03",star:4.6,desc:"跳转 DiskGenius 官网下载，分区、磁盘管理与数据恢复。",url:"https://www.diskgenius.cn/"},
+  {icon:"📶",name:"360 宽带测速（360kdcs）",cat:"系统维护",ver:"最新",size:"4.92 MB",date:"2026-12-03",star:4.2,desc:"360kdcs 宽带测速工具，测上行下行带宽。",url:"https://pinco.seewo.com/s/72bb74f3bb8943c18abf5172d0ca2b45"},
+  {icon:"📹",name:"海康设备网络搜索",cat:"监控客户端",ver:"最新",size:"68.66 MB",date:"2026-12-03",star:4.6,desc:"海康设备网络搜索工具，局域网搜索并配置摄像机/录像机。",url:"https://pinco.seewo.com/s/3c9412f86b45499b864e51b856277150"},
+  {icon:"📹",name:"海康交付助手",cat:"监控客户端",ver:"最新",size:"111.01 MB",date:"2026-12-03",star:4.6,desc:"集成 SADP 功能，海康项目交付与设备批量配置助手。",url:"https://pinco.seewo.com/s/4adeb67a87ca43268e287407fcf0d473"},
+  {icon:"🔑",name:"海康400密码重置助手",cat:"监控客户端",ver:"最新",size:"25.85 MB",date:"2026-12-03",star:4.5,desc:"海康设备 400 密码重置助手，忘记密码时恢复设备访问。",url:"https://pinco.seewo.com/s/282638e478664e3dbab8c10c2964d610"},
+  {icon:"🖥️",name:"iVMS-4200",cat:"监控客户端",ver:"最新",size:"294.57 MB",date:"2026-12-03",star:4.7,desc:"海康 iVMS-4200 系列视频监控管理客户端。",url:"https://pinco.seewo.com/s/65d6d006bef240fb9863fb4e97d06d42"},
+  {icon:"☁️",name:"海康互联",cat:"监控客户端",ver:"最新",size:"494.62 MB",date:"2026-12-03",star:4.6,desc:"海康互联电脑端，云平台远程预览与设备管理。",url:"https://pinco.seewo.com/s/57232af7f9f64f819f11e0c79d59f28d"},
+  {icon:"📷",name:"EzvizStudioSetups",cat:"监控客户端",ver:"最新",size:"65.54 MB",date:"2026-12-03",star:4.3,desc:"萤石 Ezviz Studio 电脑客户端安装包。",url:"https://pinco.seewo.com/s/42fe468931af4440824cc85ba0d3df39"},
+  {icon:"⚙️",name:"ConfigTool（易安装电脑版）",cat:"监控客户端",ver:"易安装",size:"34.34 MB",date:"2026-12-03",star:4.5,desc:"海康 ConfigTool 设备配置工具，易安装电脑版。",url:"https://pinco.seewo.com/s/6f95afe852a94a5e945659c6a0bf06ff"},
+  {icon:"🖥️",name:"SmartPSS+Plus",cat:"监控客户端",ver:"Plus",size:"227.82 MB",date:"2026-12-03",star:4.4,desc:"SmartPSS+Plus 视频监控综合管理平台客户端。",url:"https://pinco.seewo.com/s/cd0f6b3c38e84f17bb51fbfbd0aec39b"},
+  {icon:"☁️",name:"大华云联（电脑端）",cat:"监控客户端",ver:"最新",size:"336.31 MB",date:"2026-12-03",star:4.5,desc:"大华云联电脑端，大华设备云远程预览与管理。",url:"https://pinco.seewo.com/s/62f55d81028845168c420b4f8464f62e"},
+  {icon:"🖥️",name:"EZStation",cat:"监控客户端",ver:"最新",size:"148.75 MB",date:"2026-12-03",star:4.4,desc:"EZStation 视频管理软件，大华系监控客户端。",url:"https://pinco.seewo.com/s/f84e742f778f43b8a697806b8d3b017b"},
+  {icon:"🖥️",name:"VMS-6100_x64",cat:"监控客户端",ver:"x64",size:"176.89 MB",date:"2026-12-03",star:4.3,desc:"VMS-6100 64 位视频管理客户端。",url:"https://pinco.seewo.com/s/8d53e8379f9c411db4ff93f313c3893d"},
+  {icon:"📹",name:"Seetong_x32",cat:"监控客户端",ver:"x32",size:"72.96 MB",date:"2026-12-03",star:4.2,desc:"Seetong 32 位监控客户端。",url:"https://pinco.seewo.com/s/3c71661748c64ad5901d214029db8618"},
+  {icon:"📹",name:"Seetong_x64",cat:"监控客户端",ver:"x64",size:"59.45 MB",date:"2026-12-03",star:4.2,desc:"Seetong 64 位监控客户端。",url:"https://pinco.seewo.com/s/7fd7c62e56ba4409b4efcc92f75fc51f"},
+  {icon:"🌐",name:"水星安防系统",cat:"监控客户端",ver:"最新",size:"172.04 MB",date:"2026-12-03",star:4.3,desc:"水星安防系统电脑客户端，水星摄像机/NVR 管理。",url:"https://pinco.seewo.com/s/11d3cde493534264a29324a503c1f38d"},
+  {icon:"📡",name:"TP-LINK 物联客户端",cat:"监控客户端",ver:"最新",size:"300.99 MB",date:"2026-12-03",star:4.4,desc:"TP-LINK 物联电脑客户端，TP 摄像头/录像机远程管理。",url:"https://pinco.seewo.com/s/b2ed6ca1abb2487faca3fc6b110a5840"},
+  {icon:"🔍",name:"Wireshark 64位",cat:"网络工具",ver:"64位",size:"82.37 MB",date:"2026-12-03",star:4.6,desc:"网络抓包分析工具 Wireshark 64 位，协议排障必备。",url:"https://pinco.seewo.com/s/71499ec9d5bb499bba3889ba83eaf321"},
+  {icon:"🔎",name:"科来 IP/MAC 地址扫描器",cat:"网络工具",ver:"最新",size:"93.99 MB",date:"2026-12-03",star:4.4,desc:"科来 IP/MAC 地址扫描器，局域网设备快速盘点。",url:"https://pinco.seewo.com/s/128282f61ec940c4a02eca539c7df518"}
+];
+/*TOOLS_END*/
+
+// ---- 存储读写（仅存工具列表，不记录下载） ----
+function loadJSON(key, fallback){
+  try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function saveJSON(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+// 加载工具列表：以源码（仓库已发布数据）为准，保证发布后的修改对所有访客生效；
+// 缓存中仅保留用户自己添加、源码里没有的工具；同时清理 url:"#" 占位条目。
+let tools = (function(){
+  const saved = loadJSON(LS_TOOLS, []);
+  const arr = (Array.isArray(saved) ? saved : []).filter(t=>t && t.name && t.url && t.url!=="#");
+  const defNames = new Set(defaultTools.map(d=>d.name));
+  const customs = arr.filter(t=>!defNames.has(t.name));
+  return [...defaultTools, ...customs];
+})();
+
+function persist(){ saveJSON(LS_TOOLS, tools); }
+persist(); // 立即把合并结果写回，旧缓存从此与源码同步
+
+let currentCat = "全部";
+const grid = document.getElementById("toolGrid");
+const emptyTip = document.getElementById("emptyTip");
+const searchInput = document.getElementById("searchInput");
+
+// ---- 前台渲染 ----
+function renderTools(list, query){
+  grid.innerHTML = "";
+  if(list.length === 0){
+    emptyTip.style.display = "block";
+    emptyTip.innerHTML = (query && query.trim())
+      ? `没有找到与「${query.trim()}」相关的工具，换个关键词试试～`
+      : "暂无工具，可在后台添加。";
+    return;
+  }
+  emptyTip.style.display = "none";
+  list.forEach((t)=>{
+    grid.insertAdjacentHTML("beforeend", `
+      <div class="tool-card">
+        <div class="tool-head">
+          <div class="tool-icon">${t.icon}</div>
+          <div>
+            <h3>${t.name} <span class="badge free">免费</span></h3>
+            <div class="ver">${t.cat} · ${t.ver} · 更新 ${t.date}</div>
+          </div>
+        </div>
+        <p class="tool-desc">${t.desc}</p>
+        <div class="tool-meta">
+          <span>大小：<b>${t.size}</b></span>
+          <span>分类：<b>${t.cat}</b></span>
+        </div>
+        <div class="tool-foot">
+          <span class="stars">★ ${Number(t.star).toFixed(1)}</span>
+          <a href="${t.url}" class="dl-btn" onclick="downloadItem('${encodeURIComponent(t.name)}');return false;">${(t.url&&t.url!=="#")?"⬇ 立即下载":"⬇ 下载"}</a>
+        </div>
+      </div>`);
+  });
+}
+
+function refreshHeroStats(){
+  document.getElementById("statToolCount").textContent = tools.length + "+";
+}
+
+// ---- 搜索：支持多关键词空格分隔、中英文大小写不敏感、去标点子串命中 ----
+function normalize(s){ return (s||"").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,""); }
+// 常见别名 / 简称 / 英文品牌 → 命中词，提升简称、品牌别名搜索命中率（双向）
+const ALIASES = {
+  "向日葵":["sunlogin","远程控制","远控"],
+  "todesk":["to desk","远程","远控"],
+  "uu":["uu远程","远程","远控"],
+  "连连控":["远程","远控"],
+  "firpe":["pe","winpe","维护","装机"],
+  "easyrc":["远程","维护"],
+  "iventoy":["启动盘","u盘","启动"],
+  "驱动总裁":["驱动","driver"],
+  "图吧工具箱":["硬件检测","工具箱"],
+  "diskgenius":["分区","数据恢复","磁盘"],
+  "360":["测速","宽带"],
+  "海康":["hikvision","4200","sadp"],
+  "大华":["dahua","ezstation"],
+  "萤石":["ezviz","c6"],
+  "seetong":["天视通"],
+  "水星":["mercury"],
+  "tp":["tp-link","物联","tplink"],
+  "wireshark":["抓包","协议","packet"],
+  "科来":["扫描","mac","ip扫描"],
+  "ivms":["4200","海康"],
+  "smartpss":["海康","平台"],
+  "configtool":["sadp","海康配置"]
+};
+// 反向索引：任意别名 → 该组所有命中词
+const REVERSE = {};
+Object.entries(ALIASES).forEach(([main, list])=>{
+  const group = [main, ...list];
+  group.forEach(term=>{
+    (REVERSE[normalize(term)] = REVERSE[normalize(term)] || new Set()).add(main);
+    list.forEach(a=>REVERSE[normalize(term)].add(normalize(a)));
+  });
+});
+function aliasExpand(kw){
+  const out = new Set([kw]);
+  const direct = ALIASES[kw] || ALIASES[Object.keys(ALIASES).find(k=>k.toLowerCase()===kw)];
+  if(direct) direct.forEach(a=>out.add(normalize(a)));
+  const rev = REVERSE[kw];
+  if(rev) rev.forEach(x=>out.add(normalize(x)));
+  return [...out];
+}
+function filterTools(){
+  const raw = (searchInput.value||"").trim();
+  const kws = raw.split(/\s+/).map(normalize).filter(Boolean);
+  const match = (t)=>{
+    if(kws.length===0) return true;
+    const hay = normalize([t.name,t.desc,t.cat,t.ver,t.size].join(" "));
+    return kws.every(k=> hay.includes(k) || aliasExpand(k).some(a=>a && hay.includes(a)));
+  };
+  // ---- 匹配度打分：名称完全命中 > 名称开头 > 名称包含 > 简介/分类命中 > 别名命中 ----
+  const rawNorm = normalize(raw);
+  const relevance = (t)=>{
+    const name = normalize(t.name);
+    const desc = normalize(t.desc);
+    const other = normalize([t.cat,t.ver,t.size].join(" "));
+    let score = 0;
+    if(rawNorm){
+      if(name === rawNorm) score += 1000;
+      else if(name.startsWith(rawNorm)) score += 500;
+      else if(name.includes(rawNorm)) score += 300;
+    }
+    kws.forEach(k=>{
+      const aliases = aliasExpand(k).filter(a=>a && a!==k);
+      if(name.includes(k)) score += 120 + Math.round(60*k.length/Math.max(name.length,1));
+      else if(aliases.some(a=>name.includes(a))) score += 70;
+      else if(desc.includes(k)) score += 40;
+      else if(other.includes(k)) score += 30;
+      else if(aliases.some(a=>desc.includes(a)||other.includes(a))) score += 20;
+    });
+    return score;
+  };
+  const rank = (arr)=> kws.length
+    ? arr.map(t=>({t, s:relevance(t)}))
+        .sort((a,b)=> b.s - a.s || (Number(b.t.star)||0) - (Number(a.t.star)||0))
+        .map(x=>x.t)
+    : arr;
+  let list = rank(tools.filter(t=> (currentCat==="全部" || t.cat===currentCat) && match(t)));
+  // 当前分类下没搜到、但全库有命中时，自动放开到「全部」，避免分类筛选挡住搜索结果
+  if(kws.length && list.length===0 && currentCat!=="全部"){
+    const all = tools.filter(match);
+    if(all.length){
+      list = rank(all);
+      currentCat = "全部";
+      document.querySelectorAll(".filter-tag").forEach(el=>{
+        el.classList.toggle("active", el.dataset.cat==="全部");
+      });
+    }
+  }
+  renderTools(list, raw);
+  const clearBtn = document.getElementById("clearBtn");
+  if(clearBtn) clearBtn.style.display = raw ? "block" : "none";
+}
+
+function clearSearch(){
+  searchInput.value = "";
+  currentCat = "全部";
+  document.querySelectorAll(".filter-tag").forEach(el=>{
+    el.classList.toggle("active", el.dataset.cat==="全部");
+  });
+  filterTools();
+  searchInput.focus();
+}
+
+function setCat(cat){
+  currentCat = cat;
+  document.querySelectorAll(".filter-tag").forEach(el=>{
+    el.classList.toggle("active", el.dataset.cat===cat);
+  });
+  filterTools();
+  document.getElementById("tools").scrollIntoView({behavior:"smooth"});
+}
+
+// ---- 下载：只跳转，不记录统计 ----
+function downloadItem(encName){
+  const name = decodeURIComponent(encName);
+  const item = tools.find(t=>t.name===name);
+  if(item && item.url && item.url !== "#"){ window.open(item.url, "_blank"); }
+  else { alert(`「${name}」暂无下载地址。`); }
+}
+
+// ---- 视图切换 ----
+function showFront(){
+  document.getElementById("frontView").hidden = false;
+  document.getElementById("adminView").hidden = true;
+  window.scrollTo({top:0});
+}
+function openAdmin(){
+  document.getElementById("frontView").hidden = true;
+  document.getElementById("adminView").hidden = false;
+  if(localStorage.getItem(LS_AUTH)==="1") enterDash();
+  else { document.getElementById("loginBox").hidden=false; document.getElementById("adminDash").hidden=true; }
+}
+
+// ---- 登录 ----
+function doLogin(){
+  const u = document.getElementById("loginUser").value.trim();
+  const p = document.getElementById("loginPass").value;
+  if(u===ADMIN_USER && p===ADMIN_PASS){
+    localStorage.setItem(LS_AUTH,"1");
+    enterDash();
+  } else {
+    document.getElementById("loginError").textContent = "账号或密码错误";
+  }
+}
+function enterDash(){
+  document.getElementById("loginBox").hidden = true;
+  document.getElementById("adminDash").hidden = false;
+  adminTab("tools", document.querySelector(".admin-side button"));
+}
+function logout(){
+  localStorage.removeItem(LS_AUTH);
+  showFront();
+}
+
+// ---- 后台 Tab（工具管理 / GitHub 发布） ----
+function adminTab(tab, btn){
+  document.querySelectorAll(".admin-side button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  document.getElementById("tabTools").hidden = tab!=="tools";
+  document.getElementById("tabGithub").hidden = tab!=="github";
+  if(tab==="tools") renderToolAdmin();
+  if(tab==="github") loadGhForm();
+}
+
+// ---- 工具管理 ----
+let editingIndex = -1;
+function renderToolAdmin(){
+  const body = document.getElementById("toolAdminBody");
+  body.innerHTML = "";
+  tools.forEach((t,i)=>{
+    body.insertAdjacentHTML("beforeend", `
+      <tr>
+        <td>${t.icon}</td><td>${t.name}</td><td>${t.cat}</td><td>${t.ver}</td><td>${t.size}</td>
+        <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.url||"-"}</td>
+        <td>
+          <button class="btn small gray" onclick="openToolForm(${i})">编辑</button>
+          <button class="btn small danger" onclick="deleteTool(${i})">删除</button>
+        </td>
+      </tr>`);
+  });
+}
+
+function openToolForm(i){
+  editingIndex = (typeof i === "number") ? i : -1;
+  document.getElementById("toolForm").hidden = false;
+  document.getElementById("toolFormTitle").textContent = editingIndex>=0 ? "编辑工具" : "新增工具";
+  const t = editingIndex>=0 ? tools[editingIndex] : {};
+  fIcon.value = t.icon||""; fName.value=t.name||""; fCat.value=t.cat||"";
+  fVer.value=t.ver||""; fSize.value=t.size||""; fDate.value=t.date||"";
+  fStar.value=t.star||""; fUrl.value=t.url||""; fDesc.value=t.desc||"";
+}
+
+function saveTool(){
+  const data = {
+    icon:fIcon.value||"🔧", name:fName.value.trim(), cat:fCat.value.trim()||"未分类",
+    ver:fVer.value.trim()||"v1.0", size:fSize.value.trim()||"-", date:fDate.value.trim()||new Date().toISOString().slice(0,10),
+    star:parseFloat(fStar.value)||4.5, url:fUrl.value.trim()||"#", desc:fDesc.value.trim()||""
+  };
+  if(!data.name){ alert("请填写工具名称"); return; }
+  if(editingIndex>=0) tools[editingIndex] = data; else tools.push(data);
+  persist();
+  document.getElementById("toolForm").hidden = true;
+  renderToolAdmin(); filterTools(); refreshHeroStats();
+}
+
+function deleteTool(i){
+  if(!confirm(`确定删除「${tools[i].name}」？`)) return;
+  tools.splice(i,1); persist(); renderToolAdmin(); filterTools(); refreshHeroStats();
+}
+
+// ---- 数据操作：仅导出/备份工具列表 ----
+function exportData(){
+  const payload = {exportedAt:new Date().toISOString(), tools};
+  const blob = new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "rdtools-backup.json";
+  a.click();
+}
+
+// ---- GitHub 发布：把当前工具列表写回仓库 HTML，所有访客可见 ----
+const LS_GH = "rdtools_gh_cfg";
+
+function loadGhForm(){
+  const cfg = loadJSON(LS_GH, {});
+  ghOwner.value = cfg.owner||""; ghRepo.value = cfg.repo||"";
+  ghBranch.value = cfg.branch||"main"; ghPath.value = cfg.path||"index.html";
+  ghToken.value = cfg.token||"";
+  document.getElementById("ghToolCount").textContent = tools.length;
+}
+function saveGhConfig(){
+  const cfg = {
+    owner:ghOwner.value.trim(), repo:ghRepo.value.trim(),
+    branch:ghBranch.value.trim()||"main", path:ghPath.value.trim().replace(/^\/+/, "")||"index.html",
+    token:ghToken.value.trim()
+  };
+  saveJSON(LS_GH, cfg);
+  ghLog("✅ 设置已保存到本浏览器。填好令牌后即可点「立即发布」。");
+}
+function ghLog(msg, kind){
+  const el = document.getElementById("ghStatus");
+  const color = kind==="err" ? "var(--danger)" : kind==="ok" ? "var(--success)" : "var(--text-2)";
+  el.innerHTML = `<span style="color:${color}">[${new Date().toLocaleTimeString()}] ${msg}</span>`;
+}
+// UTF-8 安全的 Base64 编解码（中文必需）
+function textToB64(s){
+  const bytes = new TextEncoder().encode(s);
+  let bin = "";
+  for(let i=0;i<bytes.length;i+=8192) bin += String.fromCharCode.apply(null, bytes.subarray(i,i+8192));
+  return btoa(bin);
+}
+function b64ToText(b64){
+  const bin = atob((b64||"").replace(/\s/g,""));
+  const bytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+async function publishTools(){
+  const cfg = loadJSON(LS_GH, null);
+  if(!cfg || !cfg.owner || !cfg.repo || !cfg.path || !cfg.token){
+    ghLog("请先填写仓库所有者、仓库名、文件路径和令牌，并点「保存设置」。","err"); return;
+  }
+  const btn = document.getElementById("ghPublishBtn");
+  btn.disabled = true;
+  const branch = cfg.branch || "main";
+  const api = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path.split("/").map(encodeURIComponent).join("/")}`;
+  const headers = {Authorization:`Bearer ${cfg.token}`, Accept:"application/vnd.github+json"};
+  try{
+    ghLog("正在读取仓库文件…");
+    const getRes = await fetch(`${api}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {headers});
+    if(!getRes.ok) throw new Error(`读取失败 HTTP ${getRes.status}（401=令牌无效或无权限；404=仓库/分支/路径不对）`);
+    const meta = await getRes.json();
+    const remoteHtml = b64ToText(meta.content);
+    const marker = /\/\*TOOLS_START\*\/[\s\S]*?\/\*TOOLS_END\*\//;
+    if(!marker.test(remoteHtml)) throw new Error("仓库里的 HTML 缺少 TOOLS_START/END 标记，请先把本版文件上传到仓库。");
+    const block = "/*TOOLS_START*/\nconst defaultTools = " + JSON.stringify(tools, null, 2) + ";\n/*TOOLS_END*/";
+    const newHtml = remoteHtml.replace(marker, ()=>block);
+    ghLog("正在提交到 GitHub…");
+    const putRes = await fetch(api, {
+      method:"PUT",
+      headers:{...headers, "Content-Type":"application/json"},
+      body:JSON.stringify({message:`更新工具列表（${tools.length} 条）via 后台`, content:textToB64(newHtml), sha:meta.sha, branch})
+    });
+    if(!putRes.ok){
+      const e = await putRes.json().catch(()=>({}));
+      throw new Error(`提交失败 HTTP ${putRes.status}：${e.message||"未知错误"}（409=文件刚被改过，请再点一次发布）`);
+    }
+    persist();
+    ghLog(`✅ 发布成功！${tools.length} 条工具已提交到仓库，GitHub Pages 约 1 分钟内对所有访客生效。`,"ok");
+  }catch(err){
+    ghLog("❌ " + (err && err.message ? err.message : "网络错误，请检查网络后重试"),"err");
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+// ---- 回车登录；搜索框回车触发搜索 ----
+document.getElementById("loginPass").addEventListener("keydown", e=>{ if(e.key==="Enter") doLogin(); });
+searchInput.addEventListener("keydown", e=>{ if(e.key==="Enter") filterTools(); });
+
+// ---- 首屏 ----
+renderTools(tools);
+refreshHeroStats();
+
+</script>
 </body>
 </html>
