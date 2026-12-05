@@ -269,6 +269,7 @@
           <button class="active" onclick="adminTab('tools',this)">🧰 工具管理</button>
           <button onclick="adminTab('cats',this)">🗂 分类管理</button>
           <button onclick="adminTab('github',this)">🌐 GitHub 发布</button>
+          <button onclick="adminTab('code',this)">📝 源码编辑</button>
         </aside>
         <main class="admin-main">
           <div id="tabTools">
@@ -366,6 +367,19 @@
               <p style="font-size:12px;color:var(--text-2);margin-bottom:8px">记录保存在本浏览器（最多 10 条）。点"回滚到此版"会恢复该版的工具与分类，并自动重新发布到网站。</p>
               <div id="pubHistList"></div>
             </div>
+          </div>
+
+          <div id="tabCode" hidden>
+            <h3 style="margin-bottom:14px">📝 源码编辑 —— 直接修改网站 HTML / CSS / JS</h3>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">⚠️ 直接改源码风险较高，改错可能导致页面打不开。建议修改前先点「下载备份」；改坏了可到 GitHub 仓库的 Commits 历史恢复任意旧版。保存后约 1 分钟对所有访客生效。需要先在「GitHub 发布」页填好仓库设置和令牌。</p>
+            <div class="admin-actions" style="flex-wrap:wrap;align-items:center">
+              <button class="btn gray" onclick="loadSource(true)">📥 从仓库加载</button>
+              <button class="btn" id="srcSaveBtn" onclick="saveSource()">💾 保存到仓库（发布）</button>
+              <button class="btn gray" onclick="downloadSourceBackup()">⬇ 下载备份</button>
+              <span id="srcInfo" style="font-size:12px;color:var(--text-2)"></span>
+            </div>
+            <textarea id="srcEditor" spellcheck="false" oninput="srcDirty=true" style="width:100%;height:520px;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.55;border:1px solid var(--border);border-radius:10px;padding:14px;outline:none;white-space:pre;overflow:auto;resize:vertical" placeholder="点「从仓库加载」读取网站源码…"></textarea>
+            <div id="srcStatus" style="margin-top:10px;font-size:14px;white-space:pre-wrap;line-height:1.8"></div>
           </div>
         </main>
       </div>
@@ -689,16 +703,18 @@ function logout(){
   showFront();
 }
 
-// ---- 后台 Tab（工具管理 / 分类管理 / GitHub 发布） ----
+// ---- 后台 Tab（工具管理 / 分类管理 / GitHub 发布 / 源码编辑） ----
 function adminTab(tab, btn){
   document.querySelectorAll(".admin-side button").forEach(b=>b.classList.remove("active"));
   if(btn) btn.classList.add("active");
   document.getElementById("tabTools").hidden = tab!=="tools";
   document.getElementById("tabCats").hidden = tab!=="cats";
   document.getElementById("tabGithub").hidden = tab!=="github";
+  document.getElementById("tabCode").hidden = tab!=="code";
   if(tab==="tools") renderToolAdmin();
   if(tab==="cats") renderCatAdmin();
   if(tab==="github") loadGhForm();
+  if(tab==="code" && !document.getElementById("srcEditor").value) loadSource();
 }
 
 // ---- 工具管理 ----
@@ -1154,6 +1170,88 @@ async function publishTools(note){
   }finally{
     btn.disabled = false;
   }
+}
+
+// ---- 源码编辑：直接读取 / 修改 / 保存仓库里的 HTML ----
+let srcSha = "", srcDirty = false, srcBusy = false;
+function srcLog(msg, kind){
+  const el = document.getElementById("srcStatus");
+  const color = kind==="err" ? "var(--danger)" : kind==="ok" ? "var(--success)" : "var(--text-2)";
+  el.innerHTML = `<span style="color:${color}">[${new Date().toLocaleTimeString()}] ${msg}</span>`;
+}
+function srcCfg(){
+  const cfg = loadJSON(LS_GH, null);
+  if(!cfg || !cfg.owner || !cfg.repo || !cfg.path || !cfg.token){
+    srcLog("请先在「🌐 GitHub 发布」页填写仓库信息和令牌并保存设置。","err"); return null;
+  }
+  return cfg;
+}
+async function loadSource(manual){
+  if(srcBusy) return;
+  const cfg = srcCfg(); if(!cfg) return;
+  if(manual && srcDirty && !confirm("编辑器里有未保存的修改，重新加载会丢弃它们，继续？")) return;
+  srcBusy = true;
+  const branch = cfg.branch || "main";
+  const api = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path.split("/").map(encodeURIComponent).join("/")}`;
+  try{
+    srcLog("正在从仓库读取源码…");
+    const res = await fetch(`${api}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {headers:{Authorization:`Bearer ${cfg.token}`, Accept:"application/vnd.github+json"}});
+    if(!res.ok) throw new Error(`读取失败 HTTP ${res.status}（401=令牌无效；404=仓库/分支/路径不对）`);
+    const meta = await res.json();
+    const text = b64ToText(meta.content);
+    document.getElementById("srcEditor").value = text;
+    srcSha = meta.sha; srcDirty = false;
+    document.getElementById("srcInfo").textContent = `${cfg.path} · ${(text.length/1024).toFixed(1)} KB · ${text.split("\n").length} 行`;
+    srcLog("✅ 源码已加载，可以直接编辑。改完点「保存到仓库」。","ok");
+  }catch(err){
+    srcLog("❌ " + (err && err.message ? err.message : "网络错误，请稍后重试"),"err");
+  }finally{ srcBusy = false; }
+}
+async function saveSource(){
+  if(srcBusy) return;
+  const cfg = srcCfg(); if(!cfg) return;
+  const text = document.getElementById("srcEditor").value;
+  if(!text.trim()){ srcLog("❌ 内容为空，请先加载源码再编辑。","err"); return; }
+  if(!srcSha){ srcLog("❌ 请先点「从仓库加载」，拿到文件版本后再保存。","err"); return; }
+  if(!/<html[\s>]/i.test(text) || !/<\/html>/i.test(text)){ srcLog("❌ 内容不像完整的 HTML（缺少 <html> 或 </html>），已阻止保存，避免网站打不开。","err"); return; }
+  let warn = "";
+  if(!text.includes("/*TOOLS_START*/") || !text.includes("/*CATS_START*/")) warn += "\n⚠️ 源码里的 TOOLS/CATS 数据标记缺失，保存后「立即发布」功能会失效！";
+  if(!text.includes("<script>")) warn += "\n⚠️ 未找到 <script>，页面脚本可能被误删！";
+  if(!confirm(`确定把编辑后的源码保存到仓库并立即发布？约 1 分钟后所有访客可见。${warn}`)) return;
+  srcBusy = true;
+  const btn = document.getElementById("srcSaveBtn"); btn.disabled = true;
+  const branch = cfg.branch || "main";
+  const api = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path.split("/").map(encodeURIComponent).join("/")}`;
+  try{
+    srcLog("正在提交源码到 GitHub…");
+    const res = await fetch(api, {
+      method:"PUT",
+      headers:{Authorization:`Bearer ${cfg.token}`, Accept:"application/vnd.github+json", "Content-Type":"application/json"},
+      body:JSON.stringify({message:"后台源码编辑 via 管理页", content:textToB64(text), sha:srcSha, branch})
+    });
+    if(!res.ok){
+      const e = await res.json().catch(()=>({}));
+      throw new Error(`提交失败 HTTP ${res.status}：${e.message||"未知错误"}（409=文件刚被改过，请重新加载后再改）`);
+    }
+    const data = await res.json().catch(()=>({}));
+    srcSha = (data.content && data.content.sha) || srcSha;
+    srcDirty = false;
+    const c = data.commit && data.commit.sha ? String(data.commit.sha).slice(0,7) : "";
+    srcLog(`✅ 已保存并发布${c?"（commit "+c+"）":""}！GitHub Pages 约 1 分钟内生效，刷新页面即可看到新效果。`,"ok");
+  }catch(err){
+    srcLog("❌ " + (err && err.message ? err.message : "网络错误，请稍后重试"),"err");
+  }finally{ srcBusy = false; btn.disabled = false; }
+}
+function downloadSourceBackup(){
+  const text = document.getElementById("srcEditor").value;
+  if(!text.trim()){ srcLog("编辑器是空的，先加载源码再下载备份。","err"); return; }
+  const blob = new Blob([text], {type:"text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index-backup-" + new Date().toISOString().slice(0,16).replace(/[:T]/g,"-") + ".html";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  srcLog("✅ 备份已开始下载。","ok");
 }
 
 // ---- 回车登录；搜索框回车触发搜索 ----
