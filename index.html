@@ -273,12 +273,24 @@
         <main class="admin-main">
           <div id="tabTools">
             <h3 style="margin-bottom:14px">工具列表管理（可新增 / 编辑 / 删除 / 排序）</h3>
-            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">💡 在这里保存只改本机浏览器；要让所有访客看到，请到「🌐 GitHub 发布」页点「立即发布」。排序即前台"全部"列表的显示顺序。</p>
-            <div class="admin-actions">
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">💡 在这里保存只改本机浏览器；要让所有访客看到，请到「🌐 GitHub 发布」页点「立即发布」。排序即前台"全部"列表的显示顺序；勾选左侧复选框可批量操作。</p>
+            <div class="admin-actions" style="flex-wrap:wrap;align-items:center">
               <button class="btn" onclick="openToolForm()">＋ 新增工具</button>
+              <input id="admSearch" placeholder="🔍 搜索名称 / 简介 / 链接…" oninput="renderToolAdmin()" style="padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;min-width:220px">
+              <select id="admCatFilter" onchange="renderToolAdmin()" style="padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;background:#fff"></select>
+              <button class="btn gray" onclick="previewSite()">👁 预览前台效果</button>
+            </div>
+            <div id="bulkBar" style="display:none;margin:10px 0;padding:10px 14px;background:var(--primary-light);border-radius:10px;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px">
+              <b id="bulkCount">已选 0 项</b>
+              <button class="btn small gray" onclick="bulkMove(-1)">↑ 批量上移</button>
+              <button class="btn small gray" onclick="bulkMove(1)">↓ 批量下移</button>
+              <select id="bulkCatSel" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:#fff"></select>
+              <button class="btn small gray" onclick="bulkSetCat()">批量改分类</button>
+              <button class="btn small danger" onclick="bulkDelete()">批量删除</button>
+              <button class="btn small gray" onclick="admClearSel()">取消选择</button>
             </div>
             <table class="admin-table">
-              <thead><tr><th>图标</th><th>名称</th><th>分类</th><th>版本</th><th>大小</th><th>下载地址</th><th>排序</th><th>操作</th></tr></thead>
+              <thead><tr><th><input type="checkbox" id="admCheckAll" onchange="admToggleAll(this.checked)" title="全选当前筛选结果"></th><th>图标</th><th>名称</th><th>分类</th><th>版本</th><th>大小</th><th>下载地址</th><th>排序</th><th>操作</th></tr></thead>
               <tbody id="toolAdminBody"></tbody>
             </table>
 
@@ -349,11 +361,23 @@
               <button class="btn" id="ghPublishBtn" onclick="publishTools()">🚀 立即发布（当前 <span id="ghToolCount">0</span> 条工具）</button>
             </div>
             <div id="ghStatus" style="margin-top:16px;font-size:14px;white-space:pre-wrap;line-height:1.8"></div>
+            <div style="margin-top:22px;border-top:1px solid var(--border);padding-top:16px">
+              <h3 style="margin-bottom:6px">📜 发布历史 / 一键回滚</h3>
+              <p style="font-size:12px;color:var(--text-2);margin-bottom:8px">记录保存在本浏览器（最多 10 条）。点"回滚到此版"会恢复该版的工具与分类，并自动重新发布到网站。</p>
+              <div id="pubHistList"></div>
+            </div>
           </div>
         </main>
       </div>
     </div>
   </div>
+</div>
+
+<div id="previewBar" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#1e293b;color:#fff;padding:12px 20px;gap:12px;align-items:center;justify-content:center;font-size:14px;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.2)">
+  <span id="previewInfo">👁 预览模式</span>
+  <button class="btn small" onclick="openAdmin()">返回后台</button>
+  <button class="btn small" onclick="publishFromPreview()">🚀 立即发布</button>
+  <button class="btn small gray" onclick="hidePreview()">关闭提示</button>
 </div>
 
 <script>
@@ -633,6 +657,7 @@ function showFront(){
   window.scrollTo({top:0});
 }
 function openAdmin(){
+  hidePreview();
   document.getElementById("frontView").hidden = true;
   document.getElementById("adminView").hidden = false;
   if(localStorage.getItem(LS_AUTH)==="1") enterDash();
@@ -678,25 +703,100 @@ function adminTab(tab, btn){
 
 // ---- 工具管理 ----
 let editingIndex = -1;
+let admSelected = new Set(); // 存工具对象引用，排序/筛选后选择不丢失
+function admVisibleIdx(){
+  const q = (document.getElementById("admSearch").value||"").trim().toLowerCase();
+  const cf = document.getElementById("admCatFilter").value||"全部";
+  return tools.map((t,gi)=>({t,gi})).filter(({t})=>
+    (cf==="全部" || t.cat===cf) &&
+    (!q || [t.name,t.desc,t.url,t.cat,t.ver].join(" ").toLowerCase().includes(q))
+  );
+}
 function renderToolAdmin(){
+  // 分类筛选下拉（含遗留分类），保留当前选择
+  const cfEl = document.getElementById("admCatFilter");
+  const cur = cfEl.value||"全部";
+  const names = ["全部", ...cats.map(c=>c.name)];
+  tools.forEach(t=>{ if(t.cat && !names.includes(t.cat)) names.push(t.cat); });
+  cfEl.innerHTML = names.map(n=>`<option value="${n.replace(/"/g,"&quot;")}">${n}</option>`).join("");
+  cfEl.value = names.includes(cur) ? cur : "全部";
+  const vis = admVisibleIdx();
   const body = document.getElementById("toolAdminBody");
   body.innerHTML = "";
-  tools.forEach((t,i)=>{
+  if(!vis.length){
+    body.innerHTML = `<tr><td colspan="9" style="color:var(--text-2);font-size:13px">没有匹配的工具，试试清空搜索或切换分类筛选。</td></tr>`;
+  }
+  vis.forEach(({t,gi})=>{
     body.insertAdjacentHTML("beforeend", `
       <tr>
+        <td><input type="checkbox" ${admSelected.has(t)?"checked":""} onchange="admToggle(${gi},this.checked)"></td>
         <td>${t.icon}</td><td>${t.name}</td><td>${t.cat}</td><td>${t.ver}</td><td>${t.size}</td>
         <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.url||"-"}</td>
         <td style="white-space:nowrap">
-          <button class="btn small gray" onclick="moveTool(${i},-1)" ${i===0?"disabled":""}>↑</button>
-          <button class="btn small gray" onclick="moveTool(${i},1)" ${i===tools.length-1?"disabled":""}>↓</button>
-          <button class="btn small gray" onclick="topTool(${i})" ${i===0?"disabled":""}>置顶</button>
+          <button class="btn small gray" onclick="moveTool(${gi},-1)" ${gi===0?"disabled":""}>↑</button>
+          <button class="btn small gray" onclick="moveTool(${gi},1)" ${gi===tools.length-1?"disabled":""}>↓</button>
+          <button class="btn small gray" onclick="topTool(${gi})" ${gi===0?"disabled":""}>置顶</button>
         </td>
         <td>
-          <button class="btn small gray" onclick="openToolForm(${i})">编辑</button>
-          <button class="btn small danger" onclick="deleteTool(${i})">删除</button>
+          <button class="btn small gray" onclick="openToolForm(${gi})">编辑</button>
+          <button class="btn small danger" onclick="deleteTool(${gi})">删除</button>
         </td>
       </tr>`);
   });
+  const all = document.getElementById("admCheckAll");
+  all.checked = vis.length>0 && vis.every(({t})=>admSelected.has(t));
+  renderBulkBar();
+}
+
+// ---- 批量操作 ----
+function admToggle(gi, on){
+  if(!tools[gi]) return;
+  if(on) admSelected.add(tools[gi]); else admSelected.delete(tools[gi]);
+  renderBulkBar();
+}
+function admToggleAll(on){
+  admVisibleIdx().forEach(({t})=>{ if(on) admSelected.add(t); else admSelected.delete(t); });
+  renderToolAdmin();
+}
+function admClearSel(){ admSelected.clear(); renderToolAdmin(); }
+function renderBulkBar(){
+  const n = admSelected.size;
+  const bar = document.getElementById("bulkBar");
+  bar.style.display = n ? "flex" : "none";
+  document.getElementById("bulkCount").textContent = `已选 ${n} 项`;
+  const sel = document.getElementById("bulkCatSel");
+  const cur = sel.value;
+  sel.innerHTML = cats.map(c=>`<option value="${c.name.replace(/"/g,"&quot;")}">${c.name}</option>`).join("");
+  if(cur && cats.some(c=>c.name===cur)) sel.value = cur;
+}
+function bulkMove(dir){
+  const idxs = tools.map((t,i)=>admSelected.has(t)?i:-1).filter(i=>i>=0);
+  if(!idxs.length) return;
+  if(dir<0){
+    for(const i of idxs){
+      if(i>0 && !admSelected.has(tools[i-1])) [tools[i],tools[i-1]] = [tools[i-1],tools[i]];
+    }
+  } else {
+    for(const i of idxs.slice().reverse()){
+      if(i<tools.length-1 && !admSelected.has(tools[i+1])) [tools[i],tools[i+1]] = [tools[i+1],tools[i]];
+    }
+  }
+  persist(); renderToolAdmin(); filterTools();
+}
+function bulkSetCat(){
+  const name = document.getElementById("bulkCatSel").value;
+  if(!name){ alert("请先在「分类管理」创建分类"); return; }
+  if(!admSelected.size) return;
+  tools.forEach(t=>{ if(admSelected.has(t)) t.cat = name; });
+  persist(); renderToolAdmin(); filterTools();
+}
+function bulkDelete(){
+  const n = admSelected.size;
+  if(!n) return;
+  if(!confirm(`确定删除选中的 ${n} 个工具？此操作只改本机，发布后线上才生效。`)) return;
+  for(let i=tools.length-1;i>=0;i--) if(admSelected.has(tools[i])) tools.splice(i,1);
+  admSelected.clear();
+  persist(); renderToolAdmin(); filterTools(); refreshHeroStats();
 }
 
 // ---- 工具排序：顺序即前台"全部"列表顺序 ----
@@ -735,7 +835,7 @@ function saveTool(){
     star:parseFloat(fStar.value)||4.5, url:fUrl.value.trim()||"#", desc:fDesc.value.trim()||""
   };
   if(!data.name){ alert("请填写工具名称"); return; }
-  if(editingIndex>=0) tools[editingIndex] = data; else tools.unshift(data); // 新增置顶
+  if(editingIndex>=0){ admSelected.delete(tools[editingIndex]); tools[editingIndex] = data; } else tools.unshift(data); // 新增置顶
   persist();
   document.getElementById("toolForm").hidden = true;
   renderToolAdmin(); filterTools(); refreshHeroStats();
@@ -743,6 +843,7 @@ function saveTool(){
 
 function deleteTool(i){
   if(!confirm(`确定删除「${tools[i].name}」？`)) return;
+  admSelected.delete(tools[i]);
   tools.splice(i,1); persist(); renderToolAdmin(); filterTools(); refreshHeroStats();
 }
 
@@ -912,6 +1013,7 @@ function loadGhForm(){
   ghBranch.value = cfg.branch||"main"; ghPath.value = cfg.path||"index.html";
   ghToken.value = cfg.token||"";
   document.getElementById("ghToolCount").textContent = tools.length;
+  renderPubHist();
 }
 function saveGhConfig(){
   const cfg = {
@@ -927,6 +1029,69 @@ function ghLog(msg, kind){
   const color = kind==="err" ? "var(--danger)" : kind==="ok" ? "var(--success)" : "var(--text-2)";
   el.innerHTML = `<span style="color:${color}">[${new Date().toLocaleTimeString()}] ${msg}</span>`;
 }
+// ---- 预览模式 / 发布历史 / 回滚 ----
+const LS_SNAP = "rdtools_pub_snap";   // 最近一次发布的数据快照
+const LS_HIST = "rdtools_pub_hist";   // 发布历史（最多10条，含快照）
+function pubHist(){ const h = loadJSON(LS_HIST, []); return Array.isArray(h) ? h : []; }
+function pubSnapshot(){ return loadJSON(LS_SNAP, null) || {tools:defaultTools, cats:defaultCats}; }
+function pendingChanges(){
+  const s = pubSnapshot();
+  const sMap = new Map(s.tools.map(t=>[t.name, JSON.stringify(t)]));
+  const cMap = new Map(tools.map(t=>[t.name, JSON.stringify(t)]));
+  let n = 0;
+  cMap.forEach((v,k)=>{ if(!sMap.has(k) || sMap.get(k)!==v) n++; });
+  sMap.forEach((v,k)=>{ if(!cMap.has(k)) n++; });
+  const orderChanged = JSON.stringify(tools.map(t=>t.name)) !== JSON.stringify(s.tools.map(t=>t.name));
+  const catsChanged = JSON.stringify(cats) !== JSON.stringify(s.cats);
+  return {n, orderChanged, catsChanged};
+}
+function previewSite(){
+  const {n, orderChanged, catsChanged} = pendingChanges();
+  const parts = [];
+  if(n) parts.push(`${n} 个工具新增/删除/修改`);
+  if(orderChanged) parts.push("顺序有调整");
+  if(catsChanged) parts.push("分类有改动");
+  document.getElementById("previewInfo").textContent =
+    "👁 预览模式：以下是本机效果，访客看到的仍是线上版 —— " + (parts.length ? parts.join("、") + "（未发布）" : "与最近一次发布一致，暂无新改动");
+  document.getElementById("previewBar").style.display = "flex";
+  showFront();
+  renderCats(); filterTools();
+}
+function hidePreview(){ document.getElementById("previewBar").style.display = "none"; }
+function publishFromPreview(){
+  hidePreview();
+  openAdmin();
+  adminTab("github", document.querySelectorAll(".admin-side button")[2]);
+  publishTools();
+}
+function renderPubHist(){
+  const el = document.getElementById("pubHistList");
+  const h = pubHist();
+  if(!h.length){
+    el.innerHTML = `<p style="font-size:13px;color:var(--text-2)">暂无发布记录。点「立即发布」成功后会自动记录在这里。</p>`;
+    return;
+  }
+  el.innerHTML = h.map((e,i)=>`
+    <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;flex-wrap:wrap">
+      <span style="color:var(--text-2)">${new Date(e.time).toLocaleString()}</span>
+      <b>${e.tools} 工具 / ${e.cats} 分类</b>
+      ${e.commit ? `<a href="https://github.com/${e.owner}/${e.repo}/commit/${e.commit}" target="_blank" rel="noopener" style="color:var(--primary)">${String(e.commit).slice(0,7)}</a>` : ""}
+      ${e.note ? `<span style="color:var(--text-2)">${e.note}</span>` : ""}
+      <button class="btn small gray" onclick="rollbackTo(${i})">↩ 回滚到此版</button>
+    </div>`).join("");
+}
+async function rollbackTo(i){
+  const e = pubHist()[i];
+  if(!e || !e.snap){ alert("该记录没有数据快照，无法回滚"); return; }
+  if(!confirm(`回滚到 ${new Date(e.time).toLocaleString()} 发布的版本（${e.tools} 工具 / ${e.cats} 分类）？\n确认后本机数据立即恢复，并自动重新发布到网站。`)) return;
+  tools.splice(0, tools.length, ...JSON.parse(JSON.stringify(e.snap.tools)));
+  cats.splice(0, cats.length, ...JSON.parse(JSON.stringify(e.snap.cats)));
+  admSelected.clear();
+  persist(); persistCats();
+  renderCats(); filterTools(); renderToolAdmin(); renderCatAdmin();
+  await publishTools("回滚自 " + new Date(e.time).toLocaleString());
+}
+
 // UTF-8 安全的 Base64 编解码（中文必需）
 function textToB64(s){
   const bytes = new TextEncoder().encode(s);
@@ -940,7 +1105,7 @@ function b64ToText(b64){
   for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
-async function publishTools(){
+async function publishTools(note){
   const cfg = loadJSON(LS_GH, null);
   if(!cfg || !cfg.owner || !cfg.repo || !cfg.path || !cfg.token){
     ghLog("请先填写仓库所有者、仓库名、文件路径和令牌，并点「保存设置」。","err"); return;
@@ -976,6 +1141,13 @@ async function publishTools(){
       throw new Error(`提交失败 HTTP ${putRes.status}：${e.message||"未知错误"}（409=文件刚被改过，请再点一次发布）`);
     }
     persist();
+    const putData = await putRes.json().catch(()=>({}));
+    const snap = JSON.parse(JSON.stringify({tools, cats}));
+    saveJSON(LS_SNAP, snap);
+    const hist = pubHist();
+    hist.unshift({time:Date.now(), tools:tools.length, cats:cats.length, commit:(putData.commit&&putData.commit.sha)||"", owner:cfg.owner, repo:cfg.repo, note:(typeof note==="string"?note:""), snap});
+    saveJSON(LS_HIST, hist.slice(0,10));
+    renderPubHist();
     ghLog(`✅ 发布成功！${tools.length} 条工具、${cats.length} 个分类（含顺序）已提交到仓库，GitHub Pages 约 1 分钟内对所有访客生效。`,"ok");
   }catch(err){
     ghLog("❌ " + (err && err.message ? err.message : "网络错误，请检查网络后重试"),"err");
