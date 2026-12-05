@@ -194,12 +194,7 @@
     <div class="container">
       <h2 class="section-title">工具分类</h2>
       <p class="section-sub">按弱电系统专业方向快速找到你需要的工具</p>
-      <div class="cat-grid">
-        <div class="cat-card" onclick="setCat('远程控制')"><div class="cat-icon">🖥️</div><h3>远程控制</h3><span>向日葵 / ToDesk / uu / 连连控</span></div>
-        <div class="cat-card" onclick="setCat('系统维护')"><div class="cat-icon">🧰</div><h3>系统维护</h3><span>PE / 驱动 / 分区 / 测速</span></div>
-        <div class="cat-card" onclick="setCat('监控客户端')"><div class="cat-icon">📹</div><h3>监控客户端</h3><span>海康 / 大华 / 萤石 / TP 客户端</span></div>
-        <div class="cat-card" onclick="setCat('网络工具')"><div class="cat-icon">🌐</div><h3>网络工具</h3><span>IP / 子网 / 端口 / 测速</span></div>
-      </div>
+      <div class="cat-grid" id="catGrid"></div>
     </div>
   </section>
 
@@ -207,13 +202,7 @@
     <div class="container">
       <h2 class="section-title">热门工具下载</h2>
       <p class="section-sub">点击分类标签或输入关键词筛选，所有工具免费下载</p>
-      <div class="filter-bar" id="filterBar">
-        <span class="filter-tag active" data-cat="全部" onclick="setCat('全部')">全部</span>
-        <span class="filter-tag" data-cat="远程控制" onclick="setCat('远程控制')">远程控制</span>
-        <span class="filter-tag" data-cat="系统维护" onclick="setCat('系统维护')">系统维护</span>
-        <span class="filter-tag" data-cat="监控客户端" onclick="setCat('监控客户端')">监控客户端</span>
-        <span class="filter-tag" data-cat="网络工具" onclick="setCat('网络工具')">网络工具</span>
-      </div>
+      <div class="filter-bar" id="filterBar"></div>
       <div class="tool-grid" id="toolGrid"></div>
       <p id="emptyTip" style="display:none;text-align:center;color:var(--text-2);padding:40px 0">没有找到匹配的工具，换个关键词试试～</p>
     </div>
@@ -236,12 +225,7 @@
         </div>
         <div>
           <h4>热门分类</h4>
-          <ul>
-            <li><a href="#tools" onclick="setCat('远程控制')">远程控制</a></li>
-            <li><a href="#tools" onclick="setCat('系统维护')">系统维护</a></li>
-            <li><a href="#tools" onclick="setCat('监控客户端')">监控客户端</a></li>
-            <li><a href="#tools" onclick="setCat('网络工具')">网络工具</a></li>
-          </ul>
+          <ul id="footCats"></ul>
         </div>
         <div>
           <h4>联系我们</h4>
@@ -282,17 +266,18 @@
         <aside class="admin-side">
           <h3>管理菜单</h3>
           <button class="active" onclick="adminTab('tools',this)">🧰 工具管理</button>
+          <button onclick="adminTab('cats',this)">🗂 分类管理</button>
           <button onclick="adminTab('github',this)">🌐 GitHub 发布</button>
         </aside>
         <main class="admin-main">
           <div id="tabTools">
-            <h3 style="margin-bottom:14px">工具列表管理（可新增 / 编辑 / 删除）</h3>
-            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">💡 在这里保存只改本机浏览器；要让所有访客看到，请到「🌐 GitHub 发布」页点「立即发布」。</p>
+            <h3 style="margin-bottom:14px">工具列表管理（可新增 / 编辑 / 删除 / 排序）</h3>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">💡 在这里保存只改本机浏览器；要让所有访客看到，请到「🌐 GitHub 发布」页点「立即发布」。排序即前台"全部"列表的显示顺序。</p>
             <div class="admin-actions">
               <button class="btn" onclick="openToolForm()">＋ 新增工具</button>
             </div>
             <table class="admin-table">
-              <thead><tr><th>图标</th><th>名称</th><th>分类</th><th>版本</th><th>大小</th><th>下载地址</th><th>操作</th></tr></thead>
+              <thead><tr><th>图标</th><th>名称</th><th>分类</th><th>版本</th><th>大小</th><th>下载地址</th><th>排序</th><th>操作</th></tr></thead>
               <tbody id="toolAdminBody"></tbody>
             </table>
 
@@ -301,7 +286,7 @@
               <div class="admin-form-grid">
                 <div class="form-row"><label>图标（emoji）</label><input id="fIcon" placeholder="🔢"></div>
                 <div class="form-row"><label>名称</label><input id="fName"></div>
-                <div class="form-row"><label>分类</label><input id="fCat" placeholder="网络工具"></div>
+                <div class="form-row"><label>分类（在「分类管理」可新建）</label><select id="fCat" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:15px;outline:none;background:#fff"></select></div>
                 <div class="form-row"><label>版本</label><input id="fVer" placeholder="v1.0"></div>
                 <div class="form-row"><label>大小</label><input id="fSize" placeholder="2.0 MB"></div>
                 <div class="form-row"><label>更新日期</label><input id="fDate" placeholder="2026-12-04"></div>
@@ -312,6 +297,30 @@
               <div style="margin-top:14px;display:flex;gap:10px">
                 <button class="btn" onclick="saveTool()">保存</button>
                 <button class="btn gray" onclick="document.getElementById('toolForm').hidden=true">取消</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tabCats" hidden>
+            <h3 style="margin-bottom:14px">🗂 分类管理（创建 / 编辑 / 删除 / 排序）</h3>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">💡 分类会同步显示在前台"工具分类"卡片、筛选标签和页脚；顺序即显示顺序。改完记得去「GitHub 发布」发布。有工具在用的分类不能删除，可先编辑改名（工具会自动跟随）。</p>
+            <div class="admin-actions">
+              <button class="btn" onclick="openCatForm()">＋ 新建分类</button>
+            </div>
+            <table class="admin-table">
+              <thead><tr><th>图标</th><th>分类名称</th><th>副标题</th><th>工具数</th><th>排序</th><th>操作</th></tr></thead>
+              <tbody id="catAdminBody"></tbody>
+            </table>
+            <div id="catForm" hidden style="margin-top:24px;border-top:1px solid var(--border);padding-top:18px">
+              <h3 id="catFormTitle">新建分类</h3>
+              <div class="admin-form-grid">
+                <div class="form-row"><label>图标（emoji）</label><input id="cIcon" placeholder="🗂"></div>
+                <div class="form-row"><label>分类名称</label><input id="cName" placeholder="如：门禁考勤"></div>
+                <div class="form-row full"><label>副标题（显示在分类卡片下方）</label><input id="cDesc" placeholder="如：门禁 / 考勤 / 闸机"></div>
+              </div>
+              <div style="margin-top:14px;display:flex;gap:10px">
+                <button class="btn" onclick="saveCat()">保存</button>
+                <button class="btn gray" onclick="document.getElementById('catForm').hidden=true">取消</button>
               </div>
             </div>
           </div>
@@ -359,371 +368,50 @@ const LS_AUTH  = "rdtools_admin_auth";
 // 默认工具
 /*TOOLS_START*/
 const defaultTools = [
-  {
-    "icon": "🔧",
-    "name": "123",
-    "cat": "远程控制",
-    "ver": "v1.0",
-    "size": "-",
-    "date": "2026-12-05",
-    "star": 4.5,
-    "url": "#",
-    "desc": ""
-  },
-  {
-    "icon": "🖥️",
-    "name": "向日葵远程控制精简版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "21.58 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "向日葵远程控制精简版，轻量远控，适合现场远程维护。",
-    "url": "https://pinco.seewo.com/s/bed632319faa4d41a2c89941f2f34430"
-  },
-  {
-    "icon": "🖥️",
-    "name": "向日葵远程控制完整版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "153.58 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "向日葵远程控制完整版，功能齐全的远程桌面与文件传输。",
-    "url": "https://pinco.seewo.com/s/8f8f6e8256474879b09187e3b52a56ad"
-  },
-  {
-    "icon": "📱",
-    "name": "uu远程精简版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "55.48 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "uu 远程精简版，手机/电脑远程控制，免复杂配置。",
-    "url": "https://pinco.seewo.com/s/c52122630cb640f49b1026137f7b8f4f"
-  },
-  {
-    "icon": "🔗",
-    "name": "连连控精简版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "33.82 MB",
-    "date": "2026-12-03",
-    "star": 4.3,
-    "desc": "连连控精简版，跨设备远程协助与桌面控制。",
-    "url": "https://rodgersnow.lanzoul.com/icU6A43audja"
-  },
-  {
-    "icon": "🖥️",
-    "name": "ToDesk 精简版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "16.37 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "ToDesk 精简版，低延迟远程控制，适合售后运维。",
-    "url": "https://pinco.seewo.com/s/df869a39b32a4c61afb91b5f212c26db"
-  },
-  {
-    "icon": "🖥️",
-    "name": "ToDesk 完整版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "178.08 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "ToDesk 完整版，含全部高级功能的远程桌面客户端。",
-    "url": "https://pinco.seewo.com/s/a556605b4284417faf92f5aebd3a603c"
-  },
-  {
-    "icon": "💿",
-    "name": "FirPE 1.9.3",
-    "cat": "系统维护",
-    "ver": "1.9.3",
-    "size": "1.16 GB",
-    "date": "2026-12-03",
-    "star": 4.7,
-    "desc": "由蔷薇技术提供，经典 WinPE 维护工具箱，装机/维修必备。",
-    "url": "https://pinco.seewo.com/s/ddc1ece33f42487bb9ba94916346875d"
-  },
-  {
-    "icon": "💿",
-    "name": "FirPE 1.9.1",
-    "cat": "系统维护",
-    "ver": "1.9.1",
-    "size": "916.61 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "由蔷薇技术提供，FirPE 旧稳定版，兼容老机器。",
-    "url": "https://pinco.seewo.com/s/30b70d6635bc4700a86586a0fee68e01"
-  },
-  {
-    "icon": "🧰",
-    "name": "EasyRC 完整离线版",
-    "cat": "系统维护",
-    "ver": "离线版",
-    "size": "1015.62 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "由蔷薇技术提供，EasyRC 远程维护完整离线工具箱。",
-    "url": "https://pinco.seewo.com/s/5e740a99309943d7a4cabead348615bb"
-  },
-  {
-    "icon": "🔧",
-    "name": "iVentoy",
-    "cat": "系统维护",
-    "ver": "最新",
-    "size": "20.89 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "由蔷薇技术提供，Ventoy 式多 ISO 启动 U 盘制作工具。",
-    "url": "https://pinco.seewo.com/s/d274be10949c4ed1806ef211a4d0447d"
-  },
-  {
-    "icon": "🖧",
-    "name": "驱动总裁",
-    "cat": "系统维护",
-    "ver": "官网",
-    "size": "官网",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "跳转驱动总裁官网下载，一键安装/更新硬件驱动。",
-    "url": "https://www.sysceo.com/"
-  },
-  {
-    "icon": "🖧",
-    "name": "驱动总裁在线版",
-    "cat": "系统维护",
-    "ver": "在线版",
-    "size": "26.48 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "驱动总裁 OL 在线版，联网自动匹配驱动。",
-    "url": "https://pinco.seewo.com/s/6a0d614f98294087b09a369229ad2916"
-  },
-  {
-    "icon": "🧰",
-    "name": "图吧工具箱",
-    "cat": "系统维护",
-    "ver": "v1.93",
-    "size": "206.91 MB",
-    "date": "2026-12-03",
-    "star": 4.7,
-    "desc": "硬件检测工具合集，CPU/显卡/硬盘/屏幕检测一站式。",
-    "url": "https://pinco.seewo.com/s/d45b113b45a3493ebd86baab353cca0f"
-  },
-  {
-    "icon": "💽",
-    "name": "DiskGenius",
-    "cat": "系统维护",
-    "ver": "官网",
-    "size": "官网",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "跳转 DiskGenius 官网下载，分区、磁盘管理与数据恢复。",
-    "url": "https://www.diskgenius.cn/"
-  },
-  {
-    "icon": "📶",
-    "name": "360 宽带测速（360kdcs）",
-    "cat": "系统维护",
-    "ver": "最新",
-    "size": "4.92 MB",
-    "date": "2026-12-03",
-    "star": 4.2,
-    "desc": "360kdcs 宽带测速工具，测上行下行带宽。",
-    "url": "https://pinco.seewo.com/s/72bb74f3bb8943c18abf5172d0ca2b45"
-  },
-  {
-    "icon": "📹",
-    "name": "海康设备网络搜索",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "68.66 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "海康设备网络搜索工具，局域网搜索并配置摄像机/录像机。",
-    "url": "https://pinco.seewo.com/s/3c9412f86b45499b864e51b856277150"
-  },
-  {
-    "icon": "📹",
-    "name": "海康交付助手",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "111.01 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "集成 SADP 功能，海康项目交付与设备批量配置助手。",
-    "url": "https://pinco.seewo.com/s/4adeb67a87ca43268e287407fcf0d473"
-  },
-  {
-    "icon": "🔑",
-    "name": "海康400密码重置助手",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "25.85 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "海康设备 400 密码重置助手，忘记密码时恢复设备访问。",
-    "url": "https://pinco.seewo.com/s/282638e478664e3dbab8c10c2964d610"
-  },
-  {
-    "icon": "🖥️",
-    "name": "iVMS-4200",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "294.57 MB",
-    "date": "2026-12-03",
-    "star": 4.7,
-    "desc": "海康 iVMS-4200 系列视频监控管理客户端。",
-    "url": "https://pinco.seewo.com/s/65d6d006bef240fb9863fb4e97d06d42"
-  },
-  {
-    "icon": "☁️",
-    "name": "海康互联",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "494.62 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "海康互联电脑端，云平台远程预览与设备管理。",
-    "url": "https://pinco.seewo.com/s/57232af7f9f64f819f11e0c79d59f28d"
-  },
-  {
-    "icon": "📷",
-    "name": "EzvizStudioSetups",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "65.54 MB",
-    "date": "2026-12-03",
-    "star": 4.3,
-    "desc": "萤石 Ezviz Studio 电脑客户端安装包。",
-    "url": "https://pinco.seewo.com/s/42fe468931af4440824cc85ba0d3df39"
-  },
-  {
-    "icon": "⚙️",
-    "name": "ConfigTool（易安装电脑版）",
-    "cat": "监控客户端",
-    "ver": "易安装",
-    "size": "34.34 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "海康 ConfigTool 设备配置工具，易安装电脑版。",
-    "url": "https://pinco.seewo.com/s/6f95afe852a94a5e945659c6a0bf06ff"
-  },
-  {
-    "icon": "🖥️",
-    "name": "SmartPSS+Plus",
-    "cat": "监控客户端",
-    "ver": "Plus",
-    "size": "227.82 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "SmartPSS+Plus 视频监控综合管理平台客户端。",
-    "url": "https://pinco.seewo.com/s/cd0f6b3c38e84f17bb51fbfbd0aec39b"
-  },
-  {
-    "icon": "☁️",
-    "name": "大华云联（电脑端）",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "336.31 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "大华云联电脑端，大华设备云远程预览与管理。",
-    "url": "https://pinco.seewo.com/s/62f55d81028845168c420b4f8464f62e"
-  },
-  {
-    "icon": "🖥️",
-    "name": "EZStation",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "148.75 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "EZStation 视频管理软件，大华系监控客户端。",
-    "url": "https://pinco.seewo.com/s/f84e742f778f43b8a697806b8d3b017b"
-  },
-  {
-    "icon": "🖥️",
-    "name": "VMS-6100_x64",
-    "cat": "监控客户端",
-    "ver": "x64",
-    "size": "176.89 MB",
-    "date": "2026-12-03",
-    "star": 4.3,
-    "desc": "VMS-6100 64 位视频管理客户端。",
-    "url": "https://pinco.seewo.com/s/8d53e8379f9c411db4ff93f313c3893d"
-  },
-  {
-    "icon": "📹",
-    "name": "Seetong_x32",
-    "cat": "监控客户端",
-    "ver": "x32",
-    "size": "72.96 MB",
-    "date": "2026-12-03",
-    "star": 4.2,
-    "desc": "Seetong 32 位监控客户端。",
-    "url": "https://pinco.seewo.com/s/3c71661748c64ad5901d214029db8618"
-  },
-  {
-    "icon": "📹",
-    "name": "Seetong_x64",
-    "cat": "监控客户端",
-    "ver": "x64",
-    "size": "59.45 MB",
-    "date": "2026-12-03",
-    "star": 4.2,
-    "desc": "Seetong 64 位监控客户端。",
-    "url": "https://pinco.seewo.com/s/7fd7c62e56ba4409b4efcc92f75fc51f"
-  },
-  {
-    "icon": "🌐",
-    "name": "水星安防系统",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "172.04 MB",
-    "date": "2026-12-03",
-    "star": 4.3,
-    "desc": "水星安防系统电脑客户端，水星摄像机/NVR 管理。",
-    "url": "https://pinco.seewo.com/s/11d3cde493534264a29324a503c1f38d"
-  },
-  {
-    "icon": "📡",
-    "name": "TP-LINK 物联客户端",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "300.99 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "TP-LINK 物联电脑客户端，TP 摄像头/录像机远程管理。",
-    "url": "https://pinco.seewo.com/s/b2ed6ca1abb2487faca3fc6b110a5840"
-  },
-  {
-    "icon": "🔍",
-    "name": "Wireshark 64位",
-    "cat": "网络工具",
-    "ver": "64位",
-    "size": "82.37 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "网络抓包分析工具 Wireshark 64 位，协议排障必备。",
-    "url": "https://pinco.seewo.com/s/71499ec9d5bb499bba3889ba83eaf321"
-  },
-  {
-    "icon": "🔎",
-    "name": "科来 IP/MAC 地址扫描器",
-    "cat": "网络工具",
-    "ver": "最新",
-    "size": "93.99 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "科来 IP/MAC 地址扫描器，局域网设备快速盘点。",
-    "url": "https://pinco.seewo.com/s/128282f61ec940c4a02eca539c7df518"
-  }
+  {icon:"🖥️",name:"向日葵远程控制精简版",cat:"远程控制",ver:"最新",size:"21.58 MB",date:"2026-12-03",star:4.6,desc:"向日葵远程控制精简版，轻量远控，适合现场远程维护。",url:"https://pinco.seewo.com/s/bed632319faa4d41a2c89941f2f34430"},
+  {icon:"🖥️",name:"向日葵远程控制完整版",cat:"远程控制",ver:"最新",size:"153.58 MB",date:"2026-12-03",star:4.6,desc:"向日葵远程控制完整版，功能齐全的远程桌面与文件传输。",url:"https://pinco.seewo.com/s/8f8f6e8256474879b09187e3b52a56ad"},
+  {icon:"📱",name:"uu远程精简版",cat:"远程控制",ver:"最新",size:"55.48 MB",date:"2026-12-03",star:4.4,desc:"uu 远程精简版，手机/电脑远程控制，免复杂配置。",url:"https://pinco.seewo.com/s/c52122630cb640f49b1026137f7b8f4f"},
+  {icon:"🔗",name:"连连控精简版",cat:"远程控制",ver:"最新",size:"33.82 MB",date:"2026-12-03",star:4.3,desc:"连连控精简版，跨设备远程协助与桌面控制。",url:"https://rodgersnow.lanzoul.com/icU6A43audja"},
+  {icon:"🖥️",name:"ToDesk 精简版",cat:"远程控制",ver:"最新",size:"16.37 MB",date:"2026-12-03",star:4.5,desc:"ToDesk 精简版，低延迟远程控制，适合售后运维。",url:"https://pinco.seewo.com/s/df869a39b32a4c61afb91b5f212c26db"},
+  {icon:"🖥️",name:"ToDesk 完整版",cat:"远程控制",ver:"最新",size:"178.08 MB",date:"2026-12-03",star:4.5,desc:"ToDesk 完整版，含全部高级功能的远程桌面客户端。",url:"https://pinco.seewo.com/s/a556605b4284417faf92f5aebd3a603c"},
+  {icon:"💿",name:"FirPE 1.9.3",cat:"系统维护",ver:"1.9.3",size:"1.16 GB",date:"2026-12-03",star:4.7,desc:"由蔷薇技术提供，经典 WinPE 维护工具箱，装机/维修必备。",url:"https://pinco.seewo.com/s/ddc1ece33f42487bb9ba94916346875d"},
+  {icon:"💿",name:"FirPE 1.9.1",cat:"系统维护",ver:"1.9.1",size:"916.61 MB",date:"2026-12-03",star:4.6,desc:"由蔷薇技术提供，FirPE 旧稳定版，兼容老机器。",url:"https://pinco.seewo.com/s/30b70d6635bc4700a86586a0fee68e01"},
+  {icon:"🧰",name:"EasyRC 完整离线版",cat:"系统维护",ver:"离线版",size:"1015.62 MB",date:"2026-12-03",star:4.6,desc:"由蔷薇技术提供，EasyRC 远程维护完整离线工具箱。",url:"https://pinco.seewo.com/s/5e740a99309943d7a4cabead348615bb"},
+  {icon:"🔧",name:"iVentoy",cat:"系统维护",ver:"最新",size:"20.89 MB",date:"2026-12-03",star:4.5,desc:"由蔷薇技术提供，Ventoy 式多 ISO 启动 U 盘制作工具。",url:"https://pinco.seewo.com/s/d274be10949c4ed1806ef211a4d0447d"},
+  {icon:"🖧",name:"驱动总裁",cat:"系统维护",ver:"官网",size:"官网",date:"2026-12-03",star:4.4,desc:"跳转驱动总裁官网下载，一键安装/更新硬件驱动。",url:"https://www.sysceo.com/"},
+  {icon:"🖧",name:"驱动总裁在线版",cat:"系统维护",ver:"在线版",size:"26.48 MB",date:"2026-12-03",star:4.4,desc:"驱动总裁 OL 在线版，联网自动匹配驱动。",url:"https://pinco.seewo.com/s/6a0d614f98294087b09a369229ad2916"},
+  {icon:"🧰",name:"图吧工具箱",cat:"系统维护",ver:"v1.93",size:"206.91 MB",date:"2026-12-03",star:4.7,desc:"硬件检测工具合集，CPU/显卡/硬盘/屏幕检测一站式。",url:"https://pinco.seewo.com/s/d45b113b45a3493ebd86baab353cca0f"},
+  {icon:"💽",name:"DiskGenius",cat:"系统维护",ver:"官网",size:"官网",date:"2026-12-03",star:4.6,desc:"跳转 DiskGenius 官网下载，分区、磁盘管理与数据恢复。",url:"https://www.diskgenius.cn/"},
+  {icon:"📶",name:"360 宽带测速（360kdcs）",cat:"系统维护",ver:"最新",size:"4.92 MB",date:"2026-12-03",star:4.2,desc:"360kdcs 宽带测速工具，测上行下行带宽。",url:"https://pinco.seewo.com/s/72bb74f3bb8943c18abf5172d0ca2b45"},
+  {icon:"📹",name:"海康设备网络搜索",cat:"监控客户端",ver:"最新",size:"68.66 MB",date:"2026-12-03",star:4.6,desc:"海康设备网络搜索工具，局域网搜索并配置摄像机/录像机。",url:"https://pinco.seewo.com/s/3c9412f86b45499b864e51b856277150"},
+  {icon:"📹",name:"海康交付助手",cat:"监控客户端",ver:"最新",size:"111.01 MB",date:"2026-12-03",star:4.6,desc:"集成 SADP 功能，海康项目交付与设备批量配置助手。",url:"https://pinco.seewo.com/s/4adeb67a87ca43268e287407fcf0d473"},
+  {icon:"🔑",name:"海康400密码重置助手",cat:"监控客户端",ver:"最新",size:"25.85 MB",date:"2026-12-03",star:4.5,desc:"海康设备 400 密码重置助手，忘记密码时恢复设备访问。",url:"https://pinco.seewo.com/s/282638e478664e3dbab8c10c2964d610"},
+  {icon:"🖥️",name:"iVMS-4200",cat:"监控客户端",ver:"最新",size:"294.57 MB",date:"2026-12-03",star:4.7,desc:"海康 iVMS-4200 系列视频监控管理客户端。",url:"https://pinco.seewo.com/s/65d6d006bef240fb9863fb4e97d06d42"},
+  {icon:"☁️",name:"海康互联",cat:"监控客户端",ver:"最新",size:"494.62 MB",date:"2026-12-03",star:4.6,desc:"海康互联电脑端，云平台远程预览与设备管理。",url:"https://pinco.seewo.com/s/57232af7f9f64f819f11e0c79d59f28d"},
+  {icon:"📷",name:"EzvizStudioSetups",cat:"监控客户端",ver:"最新",size:"65.54 MB",date:"2026-12-03",star:4.3,desc:"萤石 Ezviz Studio 电脑客户端安装包。",url:"https://pinco.seewo.com/s/42fe468931af4440824cc85ba0d3df39"},
+  {icon:"⚙️",name:"ConfigTool（易安装电脑版）",cat:"监控客户端",ver:"易安装",size:"34.34 MB",date:"2026-12-03",star:4.5,desc:"海康 ConfigTool 设备配置工具，易安装电脑版。",url:"https://pinco.seewo.com/s/6f95afe852a94a5e945659c6a0bf06ff"},
+  {icon:"🖥️",name:"SmartPSS+Plus",cat:"监控客户端",ver:"Plus",size:"227.82 MB",date:"2026-12-03",star:4.4,desc:"SmartPSS+Plus 视频监控综合管理平台客户端。",url:"https://pinco.seewo.com/s/cd0f6b3c38e84f17bb51fbfbd0aec39b"},
+  {icon:"☁️",name:"大华云联（电脑端）",cat:"监控客户端",ver:"最新",size:"336.31 MB",date:"2026-12-03",star:4.5,desc:"大华云联电脑端，大华设备云远程预览与管理。",url:"https://pinco.seewo.com/s/62f55d81028845168c420b4f8464f62e"},
+  {icon:"🖥️",name:"EZStation",cat:"监控客户端",ver:"最新",size:"148.75 MB",date:"2026-12-03",star:4.4,desc:"EZStation 视频管理软件，大华系监控客户端。",url:"https://pinco.seewo.com/s/f84e742f778f43b8a697806b8d3b017b"},
+  {icon:"🖥️",name:"VMS-6100_x64",cat:"监控客户端",ver:"x64",size:"176.89 MB",date:"2026-12-03",star:4.3,desc:"VMS-6100 64 位视频管理客户端。",url:"https://pinco.seewo.com/s/8d53e8379f9c411db4ff93f313c3893d"},
+  {icon:"📹",name:"Seetong_x32",cat:"监控客户端",ver:"x32",size:"72.96 MB",date:"2026-12-03",star:4.2,desc:"Seetong 32 位监控客户端。",url:"https://pinco.seewo.com/s/3c71661748c64ad5901d214029db8618"},
+  {icon:"📹",name:"Seetong_x64",cat:"监控客户端",ver:"x64",size:"59.45 MB",date:"2026-12-03",star:4.2,desc:"Seetong 64 位监控客户端。",url:"https://pinco.seewo.com/s/7fd7c62e56ba4409b4efcc92f75fc51f"},
+  {icon:"🌐",name:"水星安防系统",cat:"监控客户端",ver:"最新",size:"172.04 MB",date:"2026-12-03",star:4.3,desc:"水星安防系统电脑客户端，水星摄像机/NVR 管理。",url:"https://pinco.seewo.com/s/11d3cde493534264a29324a503c1f38d"},
+  {icon:"📡",name:"TP-LINK 物联客户端",cat:"监控客户端",ver:"最新",size:"300.99 MB",date:"2026-12-03",star:4.4,desc:"TP-LINK 物联电脑客户端，TP 摄像头/录像机远程管理。",url:"https://pinco.seewo.com/s/b2ed6ca1abb2487faca3fc6b110a5840"},
+  {icon:"🔍",name:"Wireshark 64位",cat:"网络工具",ver:"64位",size:"82.37 MB",date:"2026-12-03",star:4.6,desc:"网络抓包分析工具 Wireshark 64 位，协议排障必备。",url:"https://pinco.seewo.com/s/71499ec9d5bb499bba3889ba83eaf321"},
+  {icon:"🔎",name:"科来 IP/MAC 地址扫描器",cat:"网络工具",ver:"最新",size:"93.99 MB",date:"2026-12-03",star:4.4,desc:"科来 IP/MAC 地址扫描器，局域网设备快速盘点。",url:"https://pinco.seewo.com/s/128282f61ec940c4a02eca539c7df518"}
 ];
 /*TOOLS_END*/
+
+// 默认分类（顺序即前台显示顺序）
+/*CATS_START*/
+const defaultCats = [
+  {icon:"🖥️",name:"远程控制",desc:"向日葵 / ToDesk / uu / 连连控"},
+  {icon:"🧰",name:"系统维护",desc:"PE / 驱动 / 分区 / 测速"},
+  {icon:"📹",name:"监控客户端",desc:"海康 / 大华 / 萤石 / TP 客户端"},
+  {icon:"🌐",name:"网络工具",desc:"IP / 子网 / 端口 / 测速"}
+];
+/*CATS_END*/
 
 // ---- 存储读写（仅存工具列表，不记录下载） ----
 function loadJSON(key, fallback){
@@ -744,6 +432,18 @@ let tools = (function(){
 
 function persist(){ saveJSON(LS_TOOLS, tools); }
 persist(); // 立即把合并结果写回，旧缓存从此与源码同步
+
+// ---- 分类加载：源码为准，本地新建的追加在后 ----
+const LS_CATS = "rdtools_cats_v1";
+let cats = (function(){
+  const saved = loadJSON(LS_CATS, []);
+  const arr = (Array.isArray(saved) ? saved : []).filter(c=>c && c.name);
+  const defNames = new Set(defaultCats.map(c=>c.name));
+  const customs = arr.filter(c=>!defNames.has(c.name));
+  return [...defaultCats, ...customs];
+})();
+function persistCats(){ saveJSON(LS_CATS, cats); }
+persistCats();
 
 let currentCat = "全部";
 const grid = document.getElementById("toolGrid");
@@ -785,6 +485,21 @@ function renderTools(list, query){
 }
 
 function refreshHeroStats(){ /* 顶部统计已移除，保留空函数兼容旧调用 */ }
+
+// ---- 前台分类渲染：卡片 / 筛选标签 / 页脚 全部由 cats 数据驱动 ----
+function renderCats(){
+  const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  const jsArg = s => esc(String(s||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'"));
+  document.getElementById("catGrid").innerHTML = cats.map(c=>
+    `<div class="cat-card" onclick="setCat('${jsArg(c.name)}')"><div class="cat-icon">${c.icon||"🗂"}</div><h3>${esc(c.name)}</h3><span>${esc(c.desc||"")}</span></div>`
+  ).join("");
+  document.getElementById("filterBar").innerHTML =
+    `<span class="filter-tag${currentCat==="全部"?" active":""}" data-cat="全部" onclick="setCat('全部')">全部</span>` +
+    cats.map(c=>`<span class="filter-tag${currentCat===c.name?" active":""}" data-cat="${esc(c.name)}" onclick="setCat('${jsArg(c.name)}')">${esc(c.name)}</span>`).join("");
+  document.getElementById("footCats").innerHTML = cats.map(c=>
+    `<li><a href="#tools" onclick="setCat('${jsArg(c.name)}')">${esc(c.name)}</a></li>`
+  ).join("");
+}
 
 // ---- 搜索：支持多关键词空格分隔、中英文大小写不敏感、去标点子串命中 ----
 function normalize(s){ return (s||"").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,""); }
@@ -947,13 +662,15 @@ function logout(){
   showFront();
 }
 
-// ---- 后台 Tab（工具管理 / GitHub 发布） ----
+// ---- 后台 Tab（工具管理 / 分类管理 / GitHub 发布） ----
 function adminTab(tab, btn){
   document.querySelectorAll(".admin-side button").forEach(b=>b.classList.remove("active"));
   if(btn) btn.classList.add("active");
   document.getElementById("tabTools").hidden = tab!=="tools";
+  document.getElementById("tabCats").hidden = tab!=="cats";
   document.getElementById("tabGithub").hidden = tab!=="github";
   if(tab==="tools") renderToolAdmin();
+  if(tab==="cats") renderCatAdmin();
   if(tab==="github") loadGhForm();
 }
 
@@ -967,6 +684,11 @@ function renderToolAdmin(){
       <tr>
         <td>${t.icon}</td><td>${t.name}</td><td>${t.cat}</td><td>${t.ver}</td><td>${t.size}</td>
         <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.url||"-"}</td>
+        <td style="white-space:nowrap">
+          <button class="btn small gray" onclick="moveTool(${i},-1)" ${i===0?"disabled":""}>↑</button>
+          <button class="btn small gray" onclick="moveTool(${i},1)" ${i===tools.length-1?"disabled":""}>↓</button>
+          <button class="btn small gray" onclick="topTool(${i})" ${i===0?"disabled":""}>置顶</button>
+        </td>
         <td>
           <button class="btn small gray" onclick="openToolForm(${i})">编辑</button>
           <button class="btn small danger" onclick="deleteTool(${i})">删除</button>
@@ -975,12 +697,31 @@ function renderToolAdmin(){
   });
 }
 
+// ---- 工具排序：顺序即前台"全部"列表顺序 ----
+function moveTool(i, dir){
+  const j = i + dir;
+  if(j<0 || j>=tools.length) return;
+  [tools[i], tools[j]] = [tools[j], tools[i]];
+  persist(); renderToolAdmin(); filterTools();
+}
+function topTool(i){
+  if(i<=0) return;
+  const [t] = tools.splice(i,1);
+  tools.unshift(t);
+  persist(); renderToolAdmin(); filterTools();
+}
+
 function openToolForm(i){
   editingIndex = (typeof i === "number") ? i : -1;
   document.getElementById("toolForm").hidden = false;
   document.getElementById("toolFormTitle").textContent = editingIndex>=0 ? "编辑工具" : "新增工具";
   const t = editingIndex>=0 ? tools[editingIndex] : {};
-  fIcon.value = t.icon||""; fName.value=t.name||""; fCat.value=t.cat||"";
+  // 分类下拉：来自分类管理；旧工具的分类若已不存在则临时补一项
+  const names = cats.map(c=>c.name);
+  if(t.cat && !names.includes(t.cat)) names.push(t.cat);
+  fCat.innerHTML = names.map(n=>`<option value="${n.replace(/"/g,"&quot;")}">${n}</option>`).join("");
+  fCat.value = t.cat || names[0] || "";
+  fIcon.value = t.icon||""; fName.value=t.name||"";
   fVer.value=t.ver||""; fSize.value=t.size||""; fDate.value=t.date||"";
   fStar.value=t.star||""; fUrl.value=t.url||""; fDesc.value=t.desc||"";
 }
@@ -1001,6 +742,71 @@ function saveTool(){
 function deleteTool(i){
   if(!confirm(`确定删除「${tools[i].name}」？`)) return;
   tools.splice(i,1); persist(); renderToolAdmin(); filterTools(); refreshHeroStats();
+}
+
+// ---- 分类管理：创建 / 编辑 / 删除 / 排序 ----
+let editingCatIndex = -1;
+function catToolCount(name){ return tools.filter(t=>t.cat===name).length; }
+function renderCatAdmin(){
+  const body = document.getElementById("catAdminBody");
+  body.innerHTML = "";
+  cats.forEach((c,i)=>{
+    const n = catToolCount(c.name);
+    body.insertAdjacentHTML("beforeend", `
+      <tr>
+        <td>${c.icon||"🗂"}</td><td>${c.name}</td><td>${c.desc||"-"}</td><td>${n}</td>
+        <td style="white-space:nowrap">
+          <button class="btn small gray" onclick="moveCat(${i},-1)" ${i===0?"disabled":""}>↑</button>
+          <button class="btn small gray" onclick="moveCat(${i},1)" ${i===cats.length-1?"disabled":""}>↓</button>
+        </td>
+        <td style="white-space:nowrap">
+          <button class="btn small gray" onclick="openCatForm(${i})">编辑</button>
+          <button class="btn small danger" onclick="deleteCat(${i})" ${n>0?"disabled title='有工具在用，先改名或移走工具'":""}>删除</button>
+        </td>
+      </tr>`);
+  });
+}
+function openCatForm(i){
+  editingCatIndex = (typeof i === "number") ? i : -1;
+  document.getElementById("catForm").hidden = false;
+  document.getElementById("catFormTitle").textContent = editingCatIndex>=0 ? "编辑分类" : "新建分类";
+  const c = editingCatIndex>=0 ? cats[editingCatIndex] : {};
+  cIcon.value = c.icon||""; cName.value = c.name||""; cDesc.value = c.desc||"";
+}
+function saveCat(){
+  const data = { icon:cIcon.value.trim()||"🗂", name:cName.value.trim(), desc:cDesc.value.trim() };
+  if(!data.name){ alert("请填写分类名称"); return; }
+  const dup = cats.findIndex(c=>c.name===data.name);
+  if(dup>=0 && dup!==editingCatIndex){ alert("已存在同名分类"); return; }
+  if(editingCatIndex>=0){
+    const oldName = cats[editingCatIndex].name;
+    cats[editingCatIndex] = data;
+    if(oldName!==data.name){ // 改名：工具与当前筛选自动跟随
+      tools.forEach(t=>{ if(t.cat===oldName) t.cat=data.name; });
+      if(currentCat===oldName) currentCat = data.name;
+      persist();
+    }
+  } else {
+    cats.push(data);
+  }
+  persistCats();
+  document.getElementById("catForm").hidden = true;
+  renderCatAdmin(); renderCats(); filterTools();
+  if(!document.getElementById("tabTools").hidden) renderToolAdmin();
+}
+function deleteCat(i){
+  const c = cats[i];
+  if(catToolCount(c.name)>0){ alert(`「${c.name}」下还有 ${catToolCount(c.name)} 个工具，请先编辑改名或把工具移到其它分类。`); return; }
+  if(!confirm(`确定删除分类「${c.name}」？`)) return;
+  cats.splice(i,1);
+  if(currentCat===c.name) currentCat = "全部";
+  persistCats(); renderCatAdmin(); renderCats(); filterTools();
+}
+function moveCat(i, dir){
+  const j = i + dir;
+  if(j<0 || j>=cats.length) return;
+  [cats[i], cats[j]] = [cats[j], cats[i]];
+  persistCats(); renderCatAdmin(); renderCats();
 }
 
 // ---- 数据操作：仅导出/备份工具列表 ----
@@ -1068,20 +874,25 @@ async function publishTools(){
     const remoteHtml = b64ToText(meta.content);
     const marker = /\/\*TOOLS_START\*\/[\s\S]*?\/\*TOOLS_END\*\//;
     if(!marker.test(remoteHtml)) throw new Error("仓库里的 HTML 缺少 TOOLS_START/END 标记，请先把本版文件上传到仓库。");
+    const catMarker = /\/\*CATS_START\*\/[\s\S]*?\/\*CATS_END\*\//;
     const block = "/*TOOLS_START*/\nconst defaultTools = " + JSON.stringify(tools, null, 2) + ";\n/*TOOLS_END*/";
-    const newHtml = remoteHtml.replace(marker, ()=>block);
+    let newHtml = remoteHtml.replace(marker, ()=>block);
+    if(catMarker.test(newHtml)){
+      const catBlock = "/*CATS_START*/\nconst defaultCats = " + JSON.stringify(cats, null, 2) + ";\n/*CATS_END*/";
+      newHtml = newHtml.replace(catMarker, ()=>catBlock);
+    }
     ghLog("正在提交到 GitHub…");
     const putRes = await fetch(api, {
       method:"PUT",
       headers:{...headers, "Content-Type":"application/json"},
-      body:JSON.stringify({message:`更新工具列表（${tools.length} 条）via 后台`, content:textToB64(newHtml), sha:meta.sha, branch})
+      body:JSON.stringify({message:`更新工具与分类（${tools.length} 条工具 / ${cats.length} 个分类）via 后台`, content:textToB64(newHtml), sha:meta.sha, branch})
     });
     if(!putRes.ok){
       const e = await putRes.json().catch(()=>({}));
       throw new Error(`提交失败 HTTP ${putRes.status}：${e.message||"未知错误"}（409=文件刚被改过，请再点一次发布）`);
     }
     persist();
-    ghLog(`✅ 发布成功！${tools.length} 条工具已提交到仓库，GitHub Pages 约 1 分钟内对所有访客生效。`,"ok");
+    ghLog(`✅ 发布成功！${tools.length} 条工具、${cats.length} 个分类（含顺序）已提交到仓库，GitHub Pages 约 1 分钟内对所有访客生效。`,"ok");
   }catch(err){
     ghLog("❌ " + (err && err.message ? err.message : "网络错误，请检查网络后重试"),"err");
   }finally{
@@ -1094,6 +905,7 @@ document.getElementById("loginPass").addEventListener("keydown", e=>{ if(e.key==
 searchInput.addEventListener("keydown", e=>{ if(e.key==="Enter") filterTools(); });
 
 // ---- 首屏 ----
+renderCats();
 renderTools(tools);
 refreshHeroStats();
 
