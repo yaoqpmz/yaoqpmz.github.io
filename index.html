@@ -304,7 +304,7 @@
 
           <div id="tabCats" hidden>
             <h3 style="margin-bottom:14px">🗂 分类管理（创建 / 编辑 / 删除 / 排序）</h3>
-            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">💡 点分类名称可展开"工具树"，直接查看该分类下的工具、用下拉把工具移到其它分类。分类会同步显示在前台卡片、筛选标签和页脚；改完记得去「GitHub 发布」发布。有工具在用的分类不能删除，可先编辑改名（工具会自动跟随）。</p>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">💡 点分类名称展开"工具树"：树内 ↑↓ / 置顶 调整该分类下载列表的顺序，下拉可把工具移到其它分类。分类顺序即前台卡片、筛选标签和页脚的显示顺序；改完记得去「GitHub 发布」发布。有工具在用的分类不能删除，可先编辑改名（工具会自动跟随）。</p>
             <div class="admin-actions">
               <button class="btn" onclick="openCatForm()">＋ 新建分类</button>
               <button class="btn gray" onclick="toggleCatTreeAll()">⇅ 展开 / 收起全部工具树</button>
@@ -772,14 +772,38 @@ function gotoToolEdit(i){
   openToolForm(i);
   document.getElementById("toolForm").scrollIntoView({behavior:"smooth"});
 }
+// ---- 分类内排序：只和同分类的工具交换位置，即前台该分类下载列表的顺序 ----
+function moveToolInCat(gi, dir){
+  const cat = tools[gi] && tools[gi].cat;
+  if(!cat) return;
+  let j = gi + dir;
+  while(j>=0 && j<tools.length && tools[j].cat!==cat) j += dir;
+  if(j<0 || j>=tools.length) return;
+  [tools[gi], tools[j]] = [tools[j], tools[gi]];
+  persist(); renderCatAdmin(); filterTools();
+  if(!document.getElementById("tabTools").hidden) renderToolAdmin();
+}
+function topToolInCat(gi){
+  const cat = tools[gi] && tools[gi].cat;
+  if(!cat) return;
+  const first = tools.findIndex(t=>t.cat===cat);
+  if(first<0 || first===gi) return;
+  const [t] = tools.splice(gi,1);
+  tools.splice(first,0,t);
+  persist(); renderCatAdmin(); filterTools();
+  if(!document.getElementById("tabTools").hidden) renderToolAdmin();
+}
 function catTreeRows(list, catName){
   const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   if(!list.length) return `<tr><td colspan="6" style="color:var(--text-2);font-size:13px;padding-left:34px">（该分类下暂无工具）</td></tr>`;
-  return list.map(({t,gi})=>`
+  return list.map(({t,gi},k)=>`
       <tr style="background:#f8fafc">
         <td colspan="6" style="padding-left:34px;font-size:13px">
           <span style="color:var(--text-2)">└</span> ${t.icon||"🔧"} <b>${esc(t.name)}</b>
           <span style="color:var(--text-2)">${esc(t.ver||"")} · ${esc(t.size||"-")}</span>
+          <button class="btn small gray" style="margin-left:10px" onclick="moveToolInCat(${gi},-1)" ${k===0?"disabled":""} title="分类内上移">↑</button>
+          <button class="btn small gray" onclick="moveToolInCat(${gi},1)" ${k===list.length-1?"disabled":""} title="分类内下移">↓</button>
+          <button class="btn small gray" onclick="topToolInCat(${gi})" ${k===0?"disabled":""} title="移到该分类第一位">置顶</button>
           <select onchange="moveToolToCat(${gi},this.value)" style="margin-left:10px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;font-size:12px">
             ${cats.map(c=>`<option value="${esc(c.name)}"${c.name===t.cat?" selected":""}>${esc(c.name)}</option>`).join("")}
             ${cats.some(c=>c.name===t.cat)?"":`<option value="${esc(t.cat)}" selected>${esc(t.cat)}（旧分类）</option>`}
