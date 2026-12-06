@@ -156,6 +156,8 @@
     .hero h1{font-size:28px}
     .admin-form-grid{grid-template-columns:1fr}
   }
+  .detail-btn{background:#fff;color:var(--primary);border:1px solid var(--primary);padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .2s}
+  .detail-btn:hover{background:var(--primary-light)}
 </style>
 </head>
 <body>
@@ -163,7 +165,7 @@
 <!-- ============ 导航 ============ -->
 <header>
   <div class="container nav">
-    <a href="#home" class="logo" onclick="showFront()"><span class="mark">⚡</span>弱电工具库</a>
+    <a href="#home" class="logo" onclick="showFront()"><span class="mark">⚡</span><span id="brandName">弱电工具库</span></a>
     <ul class="nav-menu" id="navMenu">
       <li><a href="#home" class="active" onclick="showFront()">首页</a></li>
       <li><a href="#category" onclick="showFront()">工具分类</a></li>
@@ -181,9 +183,8 @@
 <div id="frontView">
   <section class="hero" id="home">
     <div class="container">
-      <h1>弱电工程师的随身工具箱</h1>
-     <h1></h1>
-      <p>远程控制 · 系统维护 · 监控客户端 · 工程计算，软件与工具一站下载</p>
+      <h1 id="heroTitle">弱电工程师的随身工具箱</h1>
+      <p id="heroSub">远程控制 · 系统维护 · 监控客户端 · 工程计算，软件与工具一站下载</p>
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="搜索工具名称、分类或关键词，如：海康、向日葵、Wireshark…" oninput="filterTools()" autocomplete="off">
         <button id="clearBtn" class="clear-btn" type="button" onclick="clearSearch()" style="display:none">✕</button>
@@ -191,6 +192,10 @@
       </div>
     </div>
   </section>
+
+  <div id="annBar" style="display:none;background:#fef3c7;color:#92400e;font-size:14px;padding:10px 0;text-align:center">
+    <div class="container" id="annText"></div>
+  </div>
 
   <section class="section" id="category">
     <div class="container">
@@ -214,7 +219,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>⚡ 弱电工具库</h4>
+          <h4 id="footBrand">⚡ 弱电工具库</h4>
           <p style="font-size:14px;line-height:1.8">面向弱电工程师、智能化集成商与施工队伍，提供工程计算工具与行业软件的免费下载平台。</p>
         </div>
         <div>
@@ -232,13 +237,13 @@
         <div>
           <h4>联系我们</h4>
           <ul>
-            <li>邮箱：yaoqpmz@qq.com</li>
-            <li>抖音：70051312055</li>
+            <li>邮箱：support@rdtools.example</li>
+            <li>QQ 群：123456789</li>
             <li>投稿/合作：留言后台</li>
           </ul>
         </div>
       </div>
-      <div class="copyright">⚠️ 免责声明：本站工具仅供弱电技术学习交流使用，请使用合法原版软件，版权归原作者所有，请勿商用侵权。<br>© 2026 弱电工具库 2.5 · 服务器由尧提供维护 · 2026.12.03 更新</div>
+      <div class="copyright" id="footCopy">⚠️ 免责声明：本站工具仅供弱电技术学习交流使用，请使用合法原版软件，版权归原作者所有，请勿商用侵权。<br>© 2026 弱电工具库 2.5 · 服务器由尧提供维护 · 2026.12.03 更新</div>
     </div>
   </footer>
 </div>
@@ -271,6 +276,8 @@
           <button onclick="adminTab('cats',this)">🗂 分类管理</button>
           <button onclick="adminTab('github',this)">🌐 GitHub 发布</button>
           <button onclick="adminTab('code',this)">📝 源码编辑</button>
+          <button onclick="adminTab('settings',this)">⚙️ 站点设置</button>
+          <button onclick="adminTab('log',this)">📋 操作日志</button>
         </aside>
         <main class="admin-main">
           <div id="tabTools">
@@ -281,6 +288,8 @@
               <input id="admSearch" placeholder="🔍 搜索名称 / 简介 / 链接…" oninput="renderToolAdmin()" style="padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;min-width:220px">
               <select id="admCatFilter" onchange="renderToolAdmin()" style="padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;background:#fff"></select>
               <button class="btn gray" onclick="previewSite()">👁 预览前台效果</button>
+              <button class="btn gray" onclick="checkLinks()">🔗 死链检测</button>
+              <span id="linkCheckInfo" style="font-size:12px;color:var(--text-2)"></span>
             </div>
             <div id="bulkBar" style="display:none;margin:10px 0;padding:10px 14px;background:var(--primary-light);border-radius:10px;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px">
               <b id="bulkCount">已选 0 项</b>
@@ -308,6 +317,16 @@
                 <div class="form-row"><label>评分（0-5）</label><input id="fStar" type="number" step="0.1" min="0" max="5" placeholder="4.5"></div>
                 <div class="form-row"><label>下载地址</label><input id="fUrl" placeholder="/downloads/xxx.exe"></div>
                 <div class="form-row full"><label>简介</label><input id="fDesc"></div>
+                <div class="form-row full"><label>更新日志（选填，详情弹窗显示）</label><textarea id="fLog" rows="3" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;resize:vertical" placeholder="v2.0 修复…&#10;v1.9 新增…"></textarea></div>
+                <div class="form-row full"><label>使用说明（选填，详情弹窗显示）</label><textarea id="fUsage" rows="3" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;resize:vertical" placeholder="下载后解压，双击运行…"></textarea></div>
+                <div class="form-row full"><label>自定义图标（选填，上传图片代替 emoji，自动压缩为 64×64）</label>
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <input type="file" id="fImgFile" accept="image/*" onchange="onImgPick(this)" style="font-size:13px">
+                    <span id="fImgPreview"></span>
+                    <button type="button" class="btn small gray" onclick="clearToolImg()">清除图片</button>
+                  </div>
+                  <input type="hidden" id="fImg">
+                </div>
               </div>
               <div style="margin-top:14px;display:flex;gap:10px">
                 <button class="btn" onclick="saveTool()">保存</button>
@@ -382,9 +401,41 @@
             <textarea id="srcEditor" spellcheck="false" oninput="srcDirty=true" style="width:100%;height:520px;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.55;border:1px solid var(--border);border-radius:10px;padding:14px;outline:none;white-space:pre;overflow:auto;resize:vertical" placeholder="点「从仓库加载」读取网站源码…"></textarea>
             <div id="srcStatus" style="margin-top:10px;font-size:14px;white-space:pre-wrap;line-height:1.8"></div>
           </div>
+
+          <div id="tabSettings" hidden>
+            <h3 style="margin-bottom:14px">⚙️ 站点设置 —— 名称 / 横幅 / 公告 / 页脚</h3>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">💡 保存后本机立即生效；要让访客看到，去「GitHub 发布」点「立即发布」（设置会随工具一起写回仓库）。</p>
+            <div class="admin-form-grid">
+              <div class="form-row"><label>网站名称（导航栏 / 页脚）</label><input id="sName"></div>
+              <div class="form-row"><label>浏览器标签标题</label><input id="sDocTitle"></div>
+              <div class="form-row full"><label>横幅主标题</label><input id="sHeroTitle"></div>
+              <div class="form-row full"><label>横幅副标题</label><input id="sHeroSub"></div>
+              <div class="form-row full"><label>📢 公告内容（显示在横幅下方，留空则不显示）</label><input id="sAnn" placeholder="如：新增萤石云客户端 v3.2，欢迎下载"></div>
+              <div class="form-row full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="sAnnOn" style="width:16px;height:16px"> 显示公告栏</label></div>
+              <div class="form-row full"><label>页脚版权 / 免责声明（可含 HTML，如 &lt;br&gt; 换行）</label><textarea id="sFoot" rows="3" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;resize:vertical"></textarea></div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+              <button class="btn" onclick="saveSite()">保存设置</button>
+              <span id="siteStatus" style="font-size:13px;color:var(--success)"></span>
+            </div>
+          </div>
+
+          <div id="tabLog" hidden>
+            <h3 style="margin-bottom:14px">📋 操作日志</h3>
+            <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">记录本浏览器后台的增删改与发布操作（最多 200 条），方便排查"哪一步改出了问题"。</p>
+            <div class="admin-actions"><button class="btn gray" onclick="clearOpLog()">🗑 清空日志</button></div>
+            <div id="opLogList"></div>
+          </div>
         </main>
       </div>
     </div>
+  </div>
+</div>
+
+<div id="toolModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:120;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeToolDetail()">
+  <div style="background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:26px">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="btn small gray" onclick="closeToolDetail()">✕ 关闭</button></div>
+    <div id="toolModalBody"></div>
   </div>
 </div>
 
@@ -454,6 +505,20 @@ const defaultCats = [
 ];
 /*CATS_END*/
 
+// 站点设置（后台"站点设置"页可改，随发布写回仓库）
+/*SITE_START*/
+const defaultSite = {
+  rev: 1,
+  name: "弱电工具库",
+  docTitle: "弱电工具库 - 弱电工程师专用工具下载站 2.5",
+  heroTitle: "弱电工程师的随身工具箱",
+  heroSub: "远程控制 · 系统维护 · 监控客户端 · 工程计算，软件与工具一站下载",
+  footCopy: "⚠️ 免责声明：本站工具仅供弱电技术学习交流使用，请使用合法原版软件，版权归原作者所有，请勿商用侵权。<br>© 2026 弱电工具库 2.5 · 服务器由尧提供维护 · 2026.12.03 更新",
+  ann: "",
+  annOn: false
+};
+/*SITE_END*/
+
 // ---- 存储读写（仅存工具列表，不记录下载） ----
 function loadJSON(key, fallback){
   try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
@@ -486,6 +551,26 @@ let cats = (function(){
 function persistCats(){ saveJSON(LS_CATS, cats); }
 persistCats();
 
+// ---- 站点设置加载：本地版本不低于源码版本时用本地（后台改过未发布也不丢） ----
+const LS_SITE = "rdtools_site_v1";
+let site = (function(){
+  const s = loadJSON(LS_SITE, null);
+  return (s && typeof s==="object" && (s.rev||0) >= defaultSite.rev) ? {...defaultSite, ...s} : {...defaultSite};
+})();
+function persistSite(){ saveJSON(LS_SITE, site); }
+function applySite(){
+  document.title = site.docTitle || site.name;
+  const set = (id, v, html)=>{ const el = document.getElementById(id); if(el){ if(html) el.innerHTML = v; else el.textContent = v; } };
+  set("brandName", site.name);
+  set("heroTitle", site.heroTitle);
+  set("heroSub", site.heroSub);
+  set("footBrand", "⚡ " + site.name);
+  set("footCopy", site.footCopy, true);
+  const bar = document.getElementById("annBar");
+  if(site.annOn && site.ann){ bar.style.display = "block"; document.getElementById("annText").textContent = "📢 " + site.ann; }
+  else bar.style.display = "none";
+}
+
 let currentCat = "全部";
 const grid = document.getElementById("toolGrid");
 const emptyTip = document.getElementById("emptyTip");
@@ -506,7 +591,7 @@ function renderTools(list, query){
     grid.insertAdjacentHTML("beforeend", `
       <div class="tool-card">
         <div class="tool-head">
-          <div class="tool-icon">${t.icon}</div>
+          <div class="tool-icon">${t.img?`<img src="${t.img}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:t.icon}</div>
           <div>
             <h3>${t.name} <span class="badge free">免费</span></h3>
             <div class="ver">${t.cat} · ${t.ver} · 更新 ${t.date}</div>
@@ -519,13 +604,45 @@ function renderTools(list, query){
         </div>
         <div class="tool-foot">
           <span class="stars">★ ${Number(t.star).toFixed(1)}</span>
-          <a href="${t.url}" class="dl-btn" onclick="downloadItem('${encodeURIComponent(t.name)}');return false;">${(t.url&&t.url!=="#")?"⬇ 立即下载":"⬇ 下载"}</a>
+          <span style="display:inline-flex;gap:6px;align-items:center">
+            <button class="detail-btn" onclick="openToolDetail('${encodeURIComponent(t.name)}')">详情</button>
+            <a href="${t.url}" class="dl-btn" onclick="downloadItem('${encodeURIComponent(t.name)}');return false;">${(t.url&&t.url!=="#")?"⬇ 立即下载":"⬇ 下载"}</a>
+          </span>
         </div>
       </div>`);
   });
 }
 
 function refreshHeroStats(){ /* 顶部统计已移除，保留空函数兼容旧调用 */ }
+
+// ---- 工具详情弹窗 ----
+function openToolDetail(enc){
+  const t = tools.find(x=>x.name===decodeURIComponent(enc));
+  if(!t) return;
+  const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const br = s => esc(s).replace(/\n/g,"<br>");
+  const sec = (title, body)=> body ? `<div style="margin-top:16px"><h4 style="font-size:14px;margin-bottom:6px">${title}</h4><p style="font-size:13px;color:var(--text-2);line-height:1.8">${br(body)}</p></div>` : "";
+  document.getElementById("toolModalBody").innerHTML = `
+    <div style="display:flex;gap:14px;align-items:center">
+      <div class="tool-icon" style="flex:none">${t.img?`<img src="${t.img}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:t.icon}</div>
+      <div>
+        <h3 style="font-size:18px">${esc(t.name)} <span class="badge free">免费</span></h3>
+        <div style="font-size:13px;color:var(--text-2);margin-top:4px">${esc(t.cat)} · ${esc(t.ver)} · ★ ${Number(t.star).toFixed(1)}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;font-size:13px;background:var(--primary-light);border-radius:10px;padding:12px 14px">
+      <span>大小：<b>${esc(t.size)}</b></span><span>更新日期：<b>${esc(t.date)}</b></span>
+      <span>分类：<b>${esc(t.cat)}</b></span><span>版本：<b>${esc(t.ver)}</b></span>
+    </div>
+    ${sec("简介", t.desc)}
+    ${sec("更新日志", t.log)}
+    ${sec("使用说明", t.usage)}
+    <div style="margin-top:20px;display:flex;justify-content:flex-end">
+      <a href="${t.url}" class="dl-btn" onclick="downloadItem('${encodeURIComponent(t.name)}');return false;">${(t.url&&t.url!=="#")?"⬇ 立即下载":"⬇ 下载"}</a>
+    </div>`;
+  document.getElementById("toolModal").style.display = "flex";
+}
+function closeToolDetail(){ document.getElementById("toolModal").style.display = "none"; }
 
 // ---- 前台分类渲染：卡片 / 筛选标签 / 页脚 全部由 cats 数据驱动 ----
 function renderCats(){
@@ -712,10 +829,14 @@ function adminTab(tab, btn){
   document.getElementById("tabCats").hidden = tab!=="cats";
   document.getElementById("tabGithub").hidden = tab!=="github";
   document.getElementById("tabCode").hidden = tab!=="code";
+  document.getElementById("tabSettings").hidden = tab!=="settings";
+  document.getElementById("tabLog").hidden = tab!=="log";
   if(tab==="tools") renderToolAdmin();
   if(tab==="cats") renderCatAdmin();
   if(tab==="github") loadGhForm();
   if(tab==="code" && !document.getElementById("srcEditor").value) loadSource();
+  if(tab==="settings") loadSiteForm();
+  if(tab==="log") renderOpLog();
 }
 
 // ---- 工具管理 ----
@@ -747,8 +868,8 @@ function renderToolAdmin(){
     body.insertAdjacentHTML("beforeend", `
       <tr>
         <td><input type="checkbox" ${admSelected.has(t)?"checked":""} onchange="admToggle(${gi},this.checked)"></td>
-        <td>${t.icon}</td><td>${t.name}</td><td>${t.cat}</td><td>${t.ver}</td><td>${t.size}</td>
-        <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.url||"-"}</td>
+        <td>${t.img?`<img src="${t.img}" alt="" style="width:22px;height:22px;border-radius:5px;object-fit:cover">`:t.icon}</td><td>${t.name}</td><td>${t.cat}</td><td>${t.ver}</td><td>${t.size}</td>
+        <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.url||"-"}${linkBadge(t)}</td>
         <td style="white-space:nowrap">
           <button class="btn small gray" onclick="moveTool(${gi},-1)" ${gi===0?"disabled":""}>↑</button>
           <button class="btn small gray" onclick="moveTool(${gi},1)" ${gi===tools.length-1?"disabled":""}>↓</button>
@@ -789,6 +910,7 @@ function renderBulkBar(){
 function bulkMove(dir){
   const idxs = tools.map((t,i)=>admSelected.has(t)?i:-1).filter(i=>i>=0);
   if(!idxs.length) return;
+  logOp("批量排序", `${idxs.length} 个${dir<0?"上移":"下移"}`);
   if(dir<0){
     for(const i of idxs){
       if(i>0 && !admSelected.has(tools[i-1])) [tools[i],tools[i-1]] = [tools[i-1],tools[i]];
@@ -804,6 +926,7 @@ function bulkSetCat(){
   const name = document.getElementById("bulkCatSel").value;
   if(!name){ alert("请先在「分类管理」创建分类"); return; }
   if(!admSelected.size) return;
+  logOp("批量改分类", `${admSelected.size} 个 → ${name}`);
   tools.forEach(t=>{ if(admSelected.has(t)) t.cat = name; });
   persist(); renderToolAdmin(); filterTools();
 }
@@ -811,6 +934,7 @@ function bulkDelete(){
   const n = admSelected.size;
   if(!n) return;
   if(!confirm(`确定删除选中的 ${n} 个工具？此操作只改本机，发布后线上才生效。`)) return;
+  logOp("批量删除", n + " 个工具");
   for(let i=tools.length-1;i>=0;i--) if(admSelected.has(tools[i])) tools.splice(i,1);
   admSelected.clear();
   persist(); renderToolAdmin(); filterTools(); refreshHeroStats();
@@ -843,6 +967,38 @@ function openToolForm(i){
   fIcon.value = t.icon||""; fName.value=t.name||"";
   fVer.value=t.ver||""; fSize.value=t.size||""; fDate.value=t.date||"";
   fStar.value=t.star||""; fUrl.value=t.url||""; fDesc.value=t.desc||"";
+  document.getElementById("fLog").value = t.log||"";
+  document.getElementById("fUsage").value = t.usage||"";
+  document.getElementById("fImg").value = t.img||"";
+  document.getElementById("fImgFile").value = "";
+  document.getElementById("fImgPreview").innerHTML = t.img ? `<img src="${t.img}" style="width:36px;height:36px;border-radius:8px;object-fit:cover">` : "";
+}
+
+// ---- 自定义图标：上传 → 压缩 64×64 → dataURI ----
+function onImgPick(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  if(f.size > 2*1024*1024){ alert("图片请小于 2MB"); input.value=""; return; }
+  const r = new FileReader();
+  r.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const c = document.createElement("canvas");
+      c.width = 64; c.height = 64;
+      c.getContext("2d").drawImage(img, 0, 0, 64, 64);
+      const url = c.toDataURL("image/png");
+      document.getElementById("fImg").value = url;
+      document.getElementById("fImgPreview").innerHTML = `<img src="${url}" style="width:36px;height:36px;border-radius:8px;object-fit:cover">`;
+    };
+    img.onerror = ()=>alert("图片读取失败，请换一张试试");
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+function clearToolImg(){
+  document.getElementById("fImg").value = "";
+  document.getElementById("fImgPreview").innerHTML = "";
+  document.getElementById("fImgFile").value = "";
 }
 
 function saveTool(){
@@ -852,6 +1008,13 @@ function saveTool(){
     star:parseFloat(fStar.value)||4.5, url:fUrl.value.trim()||"#", desc:fDesc.value.trim()||""
   };
   if(!data.name){ alert("请填写工具名称"); return; }
+  const log = document.getElementById("fLog").value.trim();
+  const usage = document.getElementById("fUsage").value.trim();
+  const img = document.getElementById("fImg").value.trim();
+  if(log) data.log = log;
+  if(usage) data.usage = usage;
+  if(img) data.img = img;
+  logOp(editingIndex>=0?"编辑工具":"新增工具", data.name);
   if(editingIndex>=0){ admSelected.delete(tools[editingIndex]); tools[editingIndex] = data; } else tools.unshift(data); // 新增置顶
   persist();
   document.getElementById("toolForm").hidden = true;
@@ -861,6 +1024,7 @@ function saveTool(){
 function deleteTool(i){
   if(!confirm(`确定删除「${tools[i].name}」？`)) return;
   admSelected.delete(tools[i]);
+  logOp("删除工具", tools[i].name);
   tools.splice(i,1); persist(); renderToolAdmin(); filterTools(); refreshHeroStats();
 }
 
@@ -881,6 +1045,7 @@ function toggleCatTreeAll(){
 }
 function moveToolToCat(i, name){
   if(!tools[i] || !name || tools[i].cat===name) return;
+  logOp("移动分类", `${tools[i].name}：${tools[i].cat} → ${name}`);
   tools[i].cat = name;
   persist(); renderCatAdmin(); filterTools();
   if(!document.getElementById("tabTools").hidden) renderToolAdmin();
@@ -980,6 +1145,7 @@ function saveCat(){
   if(!data.name){ alert("请填写分类名称"); return; }
   const dup = cats.findIndex(c=>c.name===data.name);
   if(dup>=0 && dup!==editingCatIndex){ alert("已存在同名分类"); return; }
+  logOp(editingCatIndex>=0?"编辑分类":"新建分类", data.name);
   if(editingCatIndex>=0){
     const oldName = cats[editingCatIndex].name;
     cats[editingCatIndex] = data;
@@ -1000,6 +1166,7 @@ function deleteCat(i){
   const c = cats[i];
   if(catToolCount(c.name)>0){ alert(`「${c.name}」下还有 ${catToolCount(c.name)} 个工具，请先编辑改名或把工具移到其它分类。`); return; }
   if(!confirm(`确定删除分类「${c.name}」？`)) return;
+  logOp("删除分类", c.name);
   cats.splice(i,1);
   if(currentCat===c.name) currentCat = "全部";
   persistCats(); renderCatAdmin(); renderCats(); filterTools();
@@ -1046,11 +1213,115 @@ function ghLog(msg, kind){
   const color = kind==="err" ? "var(--danger)" : kind==="ok" ? "var(--success)" : "var(--text-2)";
   el.innerHTML = `<span style="color:${color}">[${new Date().toLocaleTimeString()}] ${msg}</span>`;
 }
+// ---- 死链检测：跨域限制下尽力检测（能连通≠一定有效，404 可能无法识别） ----
+let linkResults = {}, linkChecking = false;
+function linkBadge(t){
+  if(!t.url || t.url==="#") return "";
+  const s = linkResults[t.name];
+  if(!s) return "";
+  if(s==="ok") return ` <span style="color:var(--success)" title="链接正常">●</span>`;
+  if(s==="unknown") return ` <span style="color:#d97706" title="能连通，但跨域限制无法读取状态码">●</span>`;
+  return ` <span style="color:var(--danger)" title="链接失效（${s}）">● 失效</span>`;
+}
+async function checkLinks(){
+  if(linkChecking) return;
+  linkChecking = true;
+  const info = document.getElementById("linkCheckInfo");
+  const targets = tools.filter(t=>t.url && t.url!=="#" && /^https?:/i.test(t.url));
+  linkResults = {};
+  let done = 0, bad = 0, unknown = 0;
+  info.textContent = `检测中 0/${targets.length}…`;
+  const queue = targets.slice();
+  const worker = async ()=>{
+    while(queue.length){
+      const t = queue.shift();
+      let state = "ok";
+      const ctl = new AbortController();
+      const timer = setTimeout(()=>ctl.abort(), 10000);
+      try{
+        const res = await fetch(t.url, {method:"HEAD", signal:ctl.signal});
+        state = res.ok ? "ok" : (res.status===405||res.status===403 ? "unknown" : "bad:"+res.status);
+      }catch(e){
+        try{
+          await fetch(t.url, {method:"GET", mode:"no-cors", signal:ctl.signal});
+          state = "unknown"; // 有响应但跨域不可读，视为能连通
+        }catch(e2){ state = "fail"; }
+      }
+      clearTimeout(timer);
+      linkResults[t.name] = state;
+      done++;
+      if(state==="fail" || state.indexOf("bad")===0) bad++;
+      if(state==="unknown") unknown++;
+      info.textContent = `检测中 ${done}/${targets.length}…（失效 ${bad}，无法确认 ${unknown}）`;
+    }
+  };
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  linkChecking = false;
+  info.textContent = `✅ 完成：共 ${targets.length} 条，失效 ${bad} 条，${unknown} 条跨域无法确认状态（能连通）。绿●正常 / 黄●未知 / 红●失效`;
+  logOp("死链检测", `${targets.length} 条，失效 ${bad}`);
+  renderToolAdmin();
+}
+
+// ---- 操作日志 ----
+const LS_LOG = "rdtools_op_log";
+function logOp(act, detail){
+  const l = loadJSON(LS_LOG, []);
+  const arr = Array.isArray(l) ? l : [];
+  arr.unshift({time:Date.now(), act, detail:detail||""});
+  saveJSON(LS_LOG, arr.slice(0,200));
+  if(!document.getElementById("tabLog").hidden) renderOpLog();
+}
+function renderOpLog(){
+  const el = document.getElementById("opLogList");
+  const l = loadJSON(LS_LOG, []);
+  const arr = Array.isArray(l) ? l : [];
+  if(!arr.length){ el.innerHTML = `<p style="font-size:13px;color:var(--text-2)">暂无操作记录。</p>`; return; }
+  const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  el.innerHTML = arr.map(e=>`
+    <div style="display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;flex-wrap:wrap">
+      <span style="color:var(--text-2);flex:none">${new Date(e.time).toLocaleString()}</span>
+      <b style="flex:none">${esc(e.act)}</b>
+      <span style="color:var(--text-2)">${esc(e.detail)}</span>
+    </div>`).join("");
+}
+function clearOpLog(){
+  if(!confirm("确定清空全部操作日志？")) return;
+  saveJSON(LS_LOG, []);
+  renderOpLog();
+}
+
+// ---- 站点设置表单 ----
+function loadSiteForm(){
+  document.getElementById("sName").value = site.name||"";
+  document.getElementById("sDocTitle").value = site.docTitle||"";
+  document.getElementById("sHeroTitle").value = site.heroTitle||"";
+  document.getElementById("sHeroSub").value = site.heroSub||"";
+  document.getElementById("sAnn").value = site.ann||"";
+  document.getElementById("sAnnOn").checked = !!site.annOn;
+  document.getElementById("sFoot").value = site.footCopy||"";
+  document.getElementById("siteStatus").textContent = "";
+}
+function saveSite(){
+  site = {
+    ...site,
+    name: document.getElementById("sName").value.trim() || site.name,
+    docTitle: document.getElementById("sDocTitle").value.trim() || site.name,
+    heroTitle: document.getElementById("sHeroTitle").value.trim() || site.heroTitle,
+    heroSub: document.getElementById("sHeroSub").value.trim(),
+    ann: document.getElementById("sAnn").value.trim(),
+    annOn: document.getElementById("sAnnOn").checked,
+    footCopy: document.getElementById("sFoot").value.trim() || site.footCopy
+  };
+  persistSite(); applySite();
+  logOp("站点设置", "已保存");
+  document.getElementById("siteStatus").textContent = "✅ 已保存到本机，点「立即发布」后线上生效。";
+}
+
 // ---- 预览模式 / 发布历史 / 回滚 ----
 const LS_SNAP = "rdtools_pub_snap";   // 最近一次发布的数据快照
 const LS_HIST = "rdtools_pub_hist";   // 发布历史（最多10条，含快照）
 function pubHist(){ const h = loadJSON(LS_HIST, []); return Array.isArray(h) ? h : []; }
-function pubSnapshot(){ return loadJSON(LS_SNAP, null) || {tools:defaultTools, cats:defaultCats}; }
+function pubSnapshot(){ return loadJSON(LS_SNAP, null) || {tools:defaultTools, cats:defaultCats, site:defaultSite}; }
 function pendingChanges(){
   const s = pubSnapshot();
   const sMap = new Map(s.tools.map(t=>[t.name, JSON.stringify(t)]));
@@ -1060,14 +1331,16 @@ function pendingChanges(){
   sMap.forEach((v,k)=>{ if(!cMap.has(k)) n++; });
   const orderChanged = JSON.stringify(tools.map(t=>t.name)) !== JSON.stringify(s.tools.map(t=>t.name));
   const catsChanged = JSON.stringify(cats) !== JSON.stringify(s.cats);
-  return {n, orderChanged, catsChanged};
+  const siteChanged = JSON.stringify(site) !== JSON.stringify(s.site || defaultSite);
+  return {n, orderChanged, catsChanged, siteChanged};
 }
 function previewSite(){
-  const {n, orderChanged, catsChanged} = pendingChanges();
+  const {n, orderChanged, catsChanged, siteChanged} = pendingChanges();
   const parts = [];
   if(n) parts.push(`${n} 个工具新增/删除/修改`);
   if(orderChanged) parts.push("顺序有调整");
   if(catsChanged) parts.push("分类有改动");
+  if(siteChanged) parts.push("站点设置有改动");
   document.getElementById("previewInfo").textContent =
     "👁 预览模式：以下是本机效果，访客看到的仍是线上版 —— " + (parts.length ? parts.join("、") + "（未发布）" : "与最近一次发布一致，暂无新改动");
   document.getElementById("previewBar").style.display = "flex";
@@ -1103,6 +1376,7 @@ async function rollbackTo(i){
   if(!confirm(`回滚到 ${new Date(e.time).toLocaleString()} 发布的版本（${e.tools} 工具 / ${e.cats} 分类）？\n确认后本机数据立即恢复，并自动重新发布到网站。`)) return;
   tools.splice(0, tools.length, ...JSON.parse(JSON.stringify(e.snap.tools)));
   cats.splice(0, cats.length, ...JSON.parse(JSON.stringify(e.snap.cats)));
+  if(e.snap.site){ site = JSON.parse(JSON.stringify(e.snap.site)); persistSite(); applySite(); }
   admSelected.clear();
   persist(); persistCats();
   renderCats(); filterTools(); renderToolAdmin(); renderCatAdmin();
@@ -1147,6 +1421,11 @@ async function publishTools(note){
       const catBlock = "/*CATS_START*/\nconst defaultCats = " + JSON.stringify(cats, null, 2) + ";\n/*CATS_END*/";
       newHtml = newHtml.replace(catMarker, ()=>catBlock);
     }
+    const siteMarker = /\/\*SITE_START\*\/[\s\S]*?\/\*SITE_END\*\//;
+    if(siteMarker.test(newHtml)){
+      const siteBlock = "/*SITE_START*/\nconst defaultSite = " + JSON.stringify(site, null, 2) + ";\n/*SITE_END*/";
+      newHtml = newHtml.replace(siteMarker, ()=>siteBlock);
+    }
     ghLog("正在提交到 GitHub…");
     const putRes = await fetch(api, {
       method:"PUT",
@@ -1159,12 +1438,13 @@ async function publishTools(note){
     }
     persist();
     const putData = await putRes.json().catch(()=>({}));
-    const snap = JSON.parse(JSON.stringify({tools, cats}));
+    const snap = JSON.parse(JSON.stringify({tools, cats, site}));
     saveJSON(LS_SNAP, snap);
     const hist = pubHist();
     hist.unshift({time:Date.now(), tools:tools.length, cats:cats.length, commit:(putData.commit&&putData.commit.sha)||"", owner:cfg.owner, repo:cfg.repo, note:(typeof note==="string"?note:""), snap});
     saveJSON(LS_HIST, hist.slice(0,10));
     renderPubHist();
+    logOp("发布", `${tools.length} 工具 / ${cats.length} 分类${typeof note==="string"&&note?"（"+note+"）":""}`);
     ghLog(`✅ 发布成功！${tools.length} 条工具、${cats.length} 个分类（含顺序）已提交到仓库，GitHub Pages 约 1 分钟内对所有访客生效。`,"ok");
   }catch(err){
     ghLog("❌ " + (err && err.message ? err.message : "网络错误，请检查网络后重试"),"err");
@@ -1238,6 +1518,7 @@ async function saveSource(){
     srcSha = (data.content && data.content.sha) || srcSha;
     srcDirty = false;
     const c = data.commit && data.commit.sha ? String(data.commit.sha).slice(0,7) : "";
+    logOp("源码编辑保存", c ? "commit "+c : "");
     srcLog(`✅ 已保存并发布${c?"（commit "+c+"）":""}！GitHub Pages 约 1 分钟内生效，刷新页面即可看到新效果。`,"ok");
   }catch(err){
     srcLog("❌ " + (err && err.message ? err.message : "网络错误，请稍后重试"),"err");
@@ -1260,6 +1541,7 @@ document.getElementById("loginPass").addEventListener("keydown", e=>{ if(e.key==
 searchInput.addEventListener("keydown", e=>{ if(e.key==="Enter") filterTools(); });
 
 // ---- 首屏 ----
+applySite();
 renderCats();
 renderTools(tools);
 refreshHeroStats();
