@@ -185,6 +185,7 @@
     <div class="container">
       <h1 id="heroTitle">弱电工程师的随身工具箱</h1>
       <p id="heroSub">远程控制 · 系统维护 · 监控客户端 · 工程计算，软件与工具一站下载</p>
+      <p id="heroNote" style="margin-top:10px;font-size:13px;opacity:.85">服务器由尧提供维护</p>
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="搜索工具名称、分类或关键词，如：海康、向日葵、Wireshark…" oninput="filterTools()" autocomplete="off">
         <button id="clearBtn" class="clear-btn" type="button" onclick="clearSearch()" style="display:none">✕</button>
@@ -236,9 +237,9 @@
         </div>
         <div>
           <h4>联系我们</h4>
-          <ul>
-            <li>邮箱：support@rdtools.example</li>
-            <li>QQ 群：123456789</li>
+          <ul id="footContact">
+            <li>邮箱：yaoqpmz@qq.com</li>
+            <li>抖音号：70051312055</li>
             <li>投稿/合作：留言后台</li>
           </ul>
         </div>
@@ -410,6 +411,8 @@
               <div class="form-row"><label>浏览器标签标题</label><input id="sDocTitle"></div>
               <div class="form-row full"><label>横幅主标题</label><input id="sHeroTitle"></div>
               <div class="form-row full"><label>横幅副标题</label><input id="sHeroSub"></div>
+              <div class="form-row full"><label>横幅下方小字（如"服务器由尧提供维护"，留空则不显示）</label><input id="sHeroNote"></div>
+              <div class="form-row full"><label>页脚"联系我们"（每行一条，如 邮箱：xxx@qq.com）</label><textarea id="sContact" rows="3" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;resize:vertical"></textarea></div>
               <div class="form-row full"><label>📢 公告内容（显示在横幅下方，留空则不显示）</label><input id="sAnn" placeholder="如：新增萤石云客户端 v3.2，欢迎下载"></div>
               <div class="form-row full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="sAnnOn" style="width:16px;height:16px"> 显示公告栏</label></div>
               <div class="form-row full"><label>页脚版权 / 免责声明（可含 HTML，如 &lt;br&gt; 换行）</label><textarea id="sFoot" rows="3" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;resize:vertical"></textarea></div>
@@ -508,11 +511,13 @@ const defaultCats = [
 // 站点设置（后台"站点设置"页可改，随发布写回仓库）
 /*SITE_START*/
 const defaultSite = {
-  rev: 1,
+  rev: 2,
   name: "弱电工具库",
   docTitle: "弱电工具库 - 弱电工程师专用工具下载站 2.5",
   heroTitle: "弱电工程师的随身工具箱",
   heroSub: "远程控制 · 系统维护 · 监控客户端 · 工程计算，软件与工具一站下载",
+  heroNote: "服务器由尧提供维护",
+  contactLines: ["邮箱：yaoqpmz@qq.com", "抖音号：70051312055", "投稿/合作：留言后台"],
   footCopy: "⚠️ 免责声明：本站工具仅供弱电技术学习交流使用，请使用合法原版软件，版权归原作者所有，请勿商用侵权。<br>© 2026 弱电工具库 2.5 · 服务器由尧提供维护 · 2026.12.03 更新",
   ann: "",
   annOn: false
@@ -564,6 +569,13 @@ function applySite(){
   set("brandName", site.name);
   set("heroTitle", site.heroTitle);
   set("heroSub", site.heroSub);
+  const note = document.getElementById("heroNote");
+  if(note){ note.textContent = site.heroNote||""; note.style.display = site.heroNote ? "block" : "none"; }
+  const fc = document.getElementById("footContact");
+  if(fc){
+    const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    fc.innerHTML = (site.contactLines||[]).map(l=>`<li>${esc(l)}</li>`).join("");
+  }
   set("footBrand", "⚡ " + site.name);
   set("footCopy", site.footCopy, true);
   const bar = document.getElementById("annBar");
@@ -1296,6 +1308,8 @@ function loadSiteForm(){
   document.getElementById("sDocTitle").value = site.docTitle||"";
   document.getElementById("sHeroTitle").value = site.heroTitle||"";
   document.getElementById("sHeroSub").value = site.heroSub||"";
+  document.getElementById("sHeroNote").value = site.heroNote||"";
+  document.getElementById("sContact").value = (site.contactLines||[]).join("\n");
   document.getElementById("sAnn").value = site.ann||"";
   document.getElementById("sAnnOn").checked = !!site.annOn;
   document.getElementById("sFoot").value = site.footCopy||"";
@@ -1308,6 +1322,8 @@ function saveSite(){
     docTitle: document.getElementById("sDocTitle").value.trim() || site.name,
     heroTitle: document.getElementById("sHeroTitle").value.trim() || site.heroTitle,
     heroSub: document.getElementById("sHeroSub").value.trim(),
+    heroNote: document.getElementById("sHeroNote").value.trim(),
+    contactLines: document.getElementById("sContact").value.split("\n").map(s=>s.trim()).filter(Boolean),
     ann: document.getElementById("sAnn").value.trim(),
     annOn: document.getElementById("sAnnOn").checked,
     footCopy: document.getElementById("sFoot").value.trim() || site.footCopy
