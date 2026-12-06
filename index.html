@@ -90,8 +90,8 @@
   .section-title{font-size:24px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px}
   .section-title::before{content:"";width:5px;height:24px;background:var(--primary);border-radius:3px}
   .section-sub{color:var(--text-2);font-size:14px;margin-bottom:24px}
-  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .cat-card{background:var(--card);border-radius:var(--radius);padding:24px 18px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,box-shadow .2s;border:1px solid transparent}
+  .cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .cat-card{background:var(--card);border-radius:var(--radius);padding:20px 10px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,box-shadow .2s;border:1px solid transparent}
   .cat-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(26,109,255,.15);border-color:var(--primary-light)}
   .cat-icon{width:56px;height:56px;margin:0 auto 12px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:28px}
   .cat-card h3{font-size:16px;margin-bottom:4px}
@@ -104,19 +104,19 @@
   .filter-tag.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 
   /* ===== 工具卡片 ===== */
-  .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .tool-card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+  .tool-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .tool-card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
   .tool-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,65,120,.14)}
   .tool-head{display:flex;gap:10px;align-items:center}
-  .tool-icon{width:44px;height:44px;flex:none;border-radius:11px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:22px}
-  .tool-head h3{font-size:15px;font-weight:700}
-  .tool-head .ver{font-size:12px;color:var(--text-2)}
-  .tool-desc{font-size:14px;color:var(--text-2);flex:1}
-  .tool-meta{display:flex;gap:16px;font-size:13px;color:var(--text-2);flex-wrap:wrap}
+  .tool-icon{width:38px;height:38px;flex:none;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:19px}
+  .tool-head h3{font-size:14px;font-weight:700}
+  .tool-head .ver{font-size:11px;color:var(--text-2)}
+  .tool-desc{font-size:13px;color:var(--text-2);flex:1}
+  .tool-meta{display:flex;gap:8px;font-size:12px;color:var(--text-2);flex-wrap:wrap}
   .tool-meta b{color:var(--text);font-weight:600}
-  .tool-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px dashed var(--border)}
-  .stars{color:var(--warning);font-size:14px}
-  .dl-btn{background:var(--primary);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;transition:background .2s;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:none;white-space:nowrap}
+  .tool-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--border);flex-wrap:wrap;gap:6px}
+  .stars{color:var(--warning);font-size:13px}
+  .dl-btn{background:var(--primary);color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;transition:background .2s;display:inline-flex;align-items:center;gap:5px;cursor:pointer;border:none;white-space:nowrap}
   .dl-btn:hover{background:var(--primary-dark)}
   .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:#eef4ff;color:var(--primary)}
   .badge.free{background:#e8f7ee;color:var(--success)}
@@ -170,7 +170,12 @@
   .admin-form-grid .full{grid-column:1/-1}
 
   /* ===== 响应式 ===== */
+  @media(max-width:1400px){
+    .cat-grid{grid-template-columns:repeat(4,1fr)}
+    .tool-grid{grid-template-columns:repeat(4,1fr)}
+  }
   @media(max-width:1200px){
+    .cat-grid{grid-template-columns:repeat(3,1fr)}
     .tool-grid{grid-template-columns:repeat(3,1fr)}
   }
   @media(max-width:960px){
@@ -188,7 +193,7 @@
     .hero h1{font-size:28px}
     .admin-form-grid{grid-template-columns:1fr}
   }
-  .detail-btn{background:#fff;color:var(--primary);border:1px solid var(--primary);padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .2s}
+  .detail-btn{background:#fff;color:var(--primary);border:1px solid var(--primary);padding:6px 9px;border-radius:8px;font-size:12px;cursor:pointer;white-space:nowrap;transition:background .2s}
   .detail-btn:hover{background:var(--primary-light)}
 </style>
 </head>
