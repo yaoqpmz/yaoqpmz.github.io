@@ -204,7 +204,6 @@
     <a href="#home" class="logo" onclick="showFront()"><span class="mark">⚡</span><span id="brandName">弱电工具库</span></a>
     <ul class="nav-menu" id="navMenu">
       <li><a href="#home" class="active" onclick="showFront()">首页</a></li>
-      <li><a href="#category" onclick="showFront()">工具分类</a></li>
       <li><a href="#tools" onclick="showFront()">工具下载</a></li>
     </ul>
     <div style="display:flex;gap:10px;align-items:center">
@@ -233,15 +232,7 @@
     <div class="container" id="annText"></div>
   </div>
 
-  <section class="section" id="category">
-    <div class="container">
-      <h2 class="section-title">工具分类</h2>
-      <p class="section-sub">按弱电系统专业方向快速找到你需要的工具</p>
-      <div class="cat-grid" id="catGrid"></div>
-    </div>
-  </section>
-
-  <section class="section" id="tools" style="padding-top:0">
+  <section class="section" id="tools">
     <div class="container">
       <h2 class="section-title">热门工具下载</h2>
       <p class="section-sub">点击分类标签或输入关键词筛选，所有工具免费下载</p>
@@ -262,7 +253,6 @@
           <h4>快速导航</h4>
           <ul>
             <li><a href="#home" onclick="showFront()">首页</a></li>
-            <li><a href="#category" onclick="showFront()">工具分类</a></li>
             <li><a href="#tools" onclick="showFront()">工具下载</a></li>
           </ul>
         </div>
@@ -352,6 +342,7 @@
                 <div class="form-row"><label>更新日期</label><input id="fDate" placeholder="2026-12-04"></div>
                 <div class="form-row"><label>评分（0-5）</label><input id="fStar" type="number" step="0.1" min="0" max="5" placeholder="4.5"></div>
                 <div class="form-row"><label>下载地址</label><input id="fUrl" placeholder="/downloads/xxx.exe"></div>
+                <div class="form-row"><label>下载密码（留空则无密码）</label><input id="fPwd" placeholder="留空则无密码" autocomplete="off"></div>
                 <div class="form-row full"><label>简介</label><input id="fDesc"></div>
                 <div class="form-row full"><label>更新日志（选填，详情弹窗显示）</label><textarea id="fLog" rows="3" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;resize:vertical" placeholder="v2.0 修复…&#10;v1.9 新增…"></textarea></div>
                 <div class="form-row full"><label>使用说明（选填，详情弹窗显示）</label><textarea id="fUsage" rows="3" style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;resize:vertical" placeholder="下载后解压，双击运行…"></textarea></div>
@@ -640,7 +631,7 @@ function renderTools(list, query){
         <div class="tool-head">
           <div class="tool-icon">${t.img?`<img src="${t.img}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:t.icon}</div>
           <div>
-            <h3>${t.name} <span class="badge free">免费</span></h3>
+            <h3>${t.name} <span class="badge free">免费</span>${t.pwdHash?` <span class="badge" style="background:#fff7ed;color:#d97706">🔒 密码</span>`:""}</h3>
             <div class="ver">${t.cat} · ${t.ver} · 更新 ${t.date}</div>
           </div>
         </div>
@@ -673,7 +664,7 @@ function openToolDetail(enc){
     <div style="display:flex;gap:14px;align-items:center">
       <div class="tool-icon" style="flex:none">${t.img?`<img src="${t.img}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`:t.icon}</div>
       <div>
-        <h3 style="font-size:18px">${esc(t.name)} <span class="badge free">免费</span></h3>
+        <h3 style="font-size:18px">${esc(t.name)} <span class="badge free">免费</span>${t.pwdHash?` <span class="badge" style="background:#fff7ed;color:#d97706">🔒 需下载密码</span>`:""}</h3>
         <div style="font-size:13px;color:var(--text-2);margin-top:4px">${esc(t.cat)} · ${esc(t.ver)} · ★ ${Number(t.star).toFixed(1)}</div>
       </div>
     </div>
@@ -695,7 +686,8 @@ function closeToolDetail(){ document.getElementById("toolModal").style.display =
 function renderCats(){
   const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const jsArg = s => esc(String(s||"").replace(/\\/g,"\\\\").replace(/'/g,"\\'"));
-  document.getElementById("catGrid").innerHTML = cats.map(c=>
+  const catGrid = document.getElementById("catGrid");
+  if(catGrid) catGrid.innerHTML = cats.map(c=>
     `<div class="cat-card" onclick="setCat('${jsArg(c.name)}')"><div class="cat-icon">${c.icon||"🗂"}</div><h3>${esc(c.name)}</h3><span>${esc(c.desc||"")}</span></div>`
   ).join("");
   document.getElementById("filterBar").innerHTML =
@@ -822,10 +814,17 @@ function setCat(cat){
 }
 
 // ---- 下载：只跳转，不记录统计 ----
-function downloadItem(encName){
+async function downloadItem(encName){
   const name = decodeURIComponent(encName);
   const item = tools.find(t=>t.name===name);
-  if(item && item.url && item.url !== "#"){ window.open(item.url, "_blank"); }
+  if(item && item.url && item.url !== "#"){
+    if(item.pwdHash){
+      const input = prompt(`「${name}」需要下载密码，请输入：`);
+      if(input===null) return;
+      if((await sha256Hex(input.trim())) !== item.pwdHash){ alert("密码错误，无法下载。"); return; }
+    }
+    window.open(item.url, "_blank");
+  }
   else { alert(`「${name}」暂无下载地址。`); }
 }
 
@@ -1016,6 +1015,9 @@ function openToolForm(i){
   fStar.value=t.star||""; fUrl.value=t.url||""; fDesc.value=t.desc||"";
   document.getElementById("fLog").value = t.log||"";
   document.getElementById("fUsage").value = t.usage||"";
+  const fp = document.getElementById("fPwd");
+  fp.value = "";
+  fp.placeholder = t.pwdHash ? "已设置密码；留空保存=清除密码" : "留空则无密码";
   document.getElementById("fImg").value = t.img||"";
   document.getElementById("fImgFile").value = "";
   document.getElementById("fImgPreview").innerHTML = t.img ? `<img src="${t.img}" style="width:36px;height:36px;border-radius:8px;object-fit:cover">` : "";
@@ -1048,7 +1050,7 @@ function clearToolImg(){
   document.getElementById("fImgFile").value = "";
 }
 
-function saveTool(){
+async function saveTool(){
   const data = {
     icon:fIcon.value||"🔧", name:fName.value.trim(), cat:fCat.value.trim()||"未分类",
     ver:fVer.value.trim()||"v1.0", size:fSize.value.trim()||"-", date:fDate.value.trim()||new Date().toISOString().slice(0,10),
@@ -1061,7 +1063,9 @@ function saveTool(){
   if(log) data.log = log;
   if(usage) data.usage = usage;
   if(img) data.img = img;
-  logOp(editingIndex>=0?"编辑工具":"新增工具", data.name);
+  const pwd = document.getElementById("fPwd").value.trim();
+  if(pwd) data.pwdHash = await sha256Hex(pwd); // 只存哈希，源码里看不到明文密码；留空=无密码
+  logOp(editingIndex>=0?"编辑工具":"新增工具", data.name + (pwd?"（设密码）":(editingIndex>=0&&tools[editingIndex]&&tools[editingIndex].pwdHash?"（清密码）":"")));
   if(editingIndex>=0){ admSelected.delete(tools[editingIndex]); tools[editingIndex] = data; } else tools.unshift(data); // 新增置顶
   persist();
   document.getElementById("toolForm").hidden = true;
