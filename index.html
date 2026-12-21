@@ -66,9 +66,10 @@
   /* ===== 顶部导航 ===== */
   header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.06)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--primary)}
-  .logo .mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#1a6dff,#4d9bff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
-  .nav-menu{display:flex;gap:28px;list-style:none;align-items:center}
+  .logo{display:flex;align-items:center;font-size:20px;font-weight:800;color:var(--primary)}
+  .logo .mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#1a6dff,#4d9bff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;margin-right:10px}
+  .nav-menu{display:flex;list-style:none;align-items:center}
+  .nav-menu li{margin-right:28px}
   .nav-menu a{font-size:15px;color:var(--text);padding:6px 0;transition:color .2s}
   .nav-menu a:hover,.nav-menu a.active{color:var(--primary)}
   .nav-btn{background:var(--primary);color:#fff;padding:8px 18px;border-radius:8px;font-size:14px;transition:background .2s;cursor:pointer;border:none}
@@ -78,7 +79,7 @@
 
   /* ===== Hero ===== */
   .hero{background:linear-gradient(135deg,#0f4fc4 0%,#1a6dff 55%,#3b82f6 100%);color:#fff;padding:32px 0 40px;text-align:center;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.12),transparent 40%),radial-gradient(circle at 80% 80%,rgba(255,255,255,.1),transparent 40%)}
+  .hero::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.12),transparent 40%),radial-gradient(circle at 80% 80%,rgba(255,255,255,.1),transparent 40%)}
   .hero h1{font-size:38px;font-weight:800;position:relative;z-index:1}
   .hero p{margin-top:12px;font-size:17px;opacity:.9;position:relative;z-index:1}
   .search-box{max-width:620px;margin:28px auto 0;display:flex;background:#fff;border-radius:12px;padding:6px;position:relative;z-index:1;box-shadow:0 8px 30px rgba(0,0,0,.18)}
@@ -89,10 +90,10 @@
 
   /* ===== 分类 ===== */
   .section{padding:48px 0}
-  .section-title{font-size:24px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-  .section-title::before{content:"";width:5px;height:24px;background:var(--primary);border-radius:3px}
+  .section-title{font-size:24px;font-weight:800;margin-bottom:6px;display:flex;align-items:center}
+  .section-title::before{content:"";width:5px;height:24px;background:var(--primary);border-radius:3px;margin-right:10px;flex:none}
   .section-sub{color:var(--text-2);font-size:14px;margin-bottom:24px}
-  .cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .cat-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:14px;gap:14px}
   .cat-card{background:var(--card);border-radius:var(--radius);padding:20px 10px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,box-shadow .2s;border:1px solid transparent}
   .cat-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(26,109,255,.15);border-color:var(--primary-light)}
   .cat-icon{width:56px;height:56px;margin:0 auto 12px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:28px}
@@ -100,21 +101,23 @@
   .cat-card span{font-size:13px;color:var(--text-2)}
 
   /* ===== 筛选标签 ===== */
-  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-  .filter-tag{padding:7px 18px;background:#fff;border:1px solid var(--border);border-radius:20px;font-size:14px;cursor:pointer;transition:all .2s}
+  .filter-bar{display:flex;flex-wrap:wrap;margin-bottom:14px}
+  .filter-tag{padding:7px 18px;background:#fff;border:1px solid var(--border);border-radius:20px;font-size:14px;cursor:pointer;transition:all .2s;margin:0 10px 10px 0}
   .filter-tag:hover{border-color:var(--primary);color:var(--primary)}
   .filter-tag.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 
   /* ===== 工具卡片 ===== */
-  .tool-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  .tool-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:12px;gap:12px}
   .tool-card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
   .tool-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,65,120,.14)}
-  .tool-head{display:flex;gap:10px;align-items:center}
+  .tool-head{display:flex;align-items:center}
+  .tool-head .tool-icon{margin-right:10px}
   .tool-icon{width:38px;height:38px;flex:none;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:19px}
   .tool-head h3{font-size:14px;font-weight:700}
   .tool-head .ver{font-size:11px;color:var(--text-2)}
   .tool-desc{font-size:13px;color:var(--text-2);flex:1}
-  .tool-meta{display:flex;gap:8px;font-size:12px;color:var(--text-2);flex-wrap:wrap}
+  .tool-meta{display:flex;font-size:12px;color:var(--text-2);flex-wrap:wrap}
+  .tool-meta span{margin-right:8px}
   .tool-meta b{color:var(--text);font-weight:600}
   .tool-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--border);flex-wrap:wrap;gap:6px}
   .stars{color:var(--warning);font-size:13px}
@@ -127,7 +130,7 @@
 
   /* ===== 页脚 ===== */
   footer{background:#111827;color:#9ca3af;margin-top:48px;padding:40px 0 20px}
-  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:28px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;grid-gap:32px;gap:32px;margin-bottom:28px}
   .footer-grid h4{color:#fff;font-size:16px;margin-bottom:12px}
   .footer-grid ul{list-style:none}
   .footer-grid li{margin-bottom:8px;font-size:14px}
@@ -143,13 +146,13 @@
   .form-row input{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:15px;outline:none}
   .form-row input:focus{border-color:var(--primary)}
   .login-error{color:var(--danger);font-size:14px;min-height:22px;margin-bottom:8px}
-  .admin-layout{display:grid;grid-template-columns:220px 1fr;gap:24px}
+  .admin-layout{display:grid;grid-template-columns:220px 1fr;grid-gap:24px;gap:24px}
   .admin-side{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;height:fit-content}
   .admin-side h3{font-size:16px;padding:8px 12px}
   .admin-side button{display:block;width:100%;text-align:left;background:none;border:none;padding:11px 12px;border-radius:8px;font-size:15px;cursor:pointer;color:var(--text)}
   .admin-side button:hover{background:var(--primary-light)}
   .admin-side button.active{background:var(--primary);color:#fff}
-  .admin-main{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;min-height:420px}
+  .admin-main{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;min-height:420px;overflow-x:auto}
   .stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
   .stat-card{background:var(--primary-light);border-radius:12px;padding:18px}
   .stat-card .num{font-size:28px;font-weight:800;color:var(--primary)}
@@ -158,7 +161,8 @@
   .admin-table th,.admin-table td{padding:12px;border-bottom:1px solid var(--border);text-align:left}
   .admin-table th{background:#f8fafc;color:var(--text-2);font-weight:600}
   .admin-table tr:hover td{background:#f8fbff}
-  .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .admin-actions{display:flex;flex-wrap:wrap;margin-bottom:8px}
+  .admin-actions>*{margin:0 10px 10px 0}
   .btn{padding:9px 16px;border-radius:8px;border:none;cursor:pointer;font-size:14px;background:var(--primary);color:#fff}
   .btn:hover{background:var(--primary-dark)}
   .btn.gray{background:#e5e7eb;color:var(--text)}
@@ -168,13 +172,23 @@
   .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
   .bar{width:100%;max-width:36px;background:linear-gradient(180deg,#4d9bff,#1a6dff);border-radius:6px 6px 0 0;min-height:2px}
   .bar-label{font-size:12px;color:var(--text-2)}
-  .admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .admin-form-grid{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;gap:14px}
   .admin-form-grid .full{grid-column:1/-1}
 
-  /* ===== 响应式 ===== */
+  /* ===== 响应式（覆盖老电脑常见的 1600/1440/1366/1280/1024 宽度） ===== */
+  @media(max-width:1600px){
+    .tool-grid{grid-template-columns:repeat(5,1fr)}
+    #category .container,#tools .container{padding:0 36px}
+  }
+  @media(max-width:1400px){
+    .tool-grid{grid-template-columns:repeat(4,1fr)}
+  }
   @media(max-width:1100px){
     .cat-grid{grid-template-columns:repeat(3,1fr)}
     .tool-grid{grid-template-columns:repeat(3,1fr)}
+    .hero h1{font-size:32px}
+    #category .container,#tools .container{padding:0 24px}
+    .admin-table th,.admin-table td{padding:8px;font-size:13px}
   }
   @media(max-width:960px){
     .cat-grid{grid-template-columns:repeat(2,1fr)}
@@ -184,7 +198,8 @@
     .admin-layout{grid-template-columns:1fr}
   }
   @media(max-width:640px){
-    .nav-menu{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;gap:14px;box-shadow:0 8px 20px rgba(0,0,0,.1);align-items:flex-start}
+    .nav-menu{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;box-shadow:0 8px 20px rgba(0,0,0,.1);align-items:flex-start}
+    .nav-menu li{margin:0 0 14px}
     .nav-menu.open{display:flex}
     .menu-toggle{display:block}
     .tool-grid{grid-template-columns:1fr}
@@ -194,6 +209,10 @@
   }
   .detail-btn{background:#fff;color:var(--primary);border:1px solid var(--primary);padding:6px 9px;border-radius:8px;font-size:12px;cursor:pointer;white-space:nowrap;transition:background .2s}
   .detail-btn:hover{background:var(--primary-light)}
+  /* 老浏览器不支持 flex gap，用外边距保证间距 */
+  #bulkBar>*{margin:0 8px 6px 0}
+  #previewBar>*{margin:0 12px 6px 0}
+  .tool-foot .detail-btn{margin-right:6px}
 </style>
 </head>
 <body>
@@ -317,7 +336,7 @@
               <button class="btn gray" onclick="checkLinks()">🔗 死链检测</button>
               <span id="linkCheckInfo" style="font-size:12px;color:var(--text-2)"></span>
             </div>
-            <div id="bulkBar" style="display:none;margin:10px 0;padding:10px 14px;background:var(--primary-light);border-radius:10px;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px">
+            <div id="bulkBar" style="display:none;margin:10px 0;padding:10px 14px;background:var(--primary-light);border-radius:10px;align-items:center;flex-wrap:wrap;font-size:13px">
               <b id="bulkCount">已选 0 项</b>
               <button class="btn small gray" onclick="bulkMove(-1)">↑ 批量上移</button>
               <button class="btn small gray" onclick="bulkMove(1)">↓ 批量下移</button>
@@ -461,14 +480,14 @@
   </div>
 </div>
 
-<div id="toolModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:120;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeToolDetail()">
+<div id="toolModal" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(15,23,42,.55);z-index:120;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)closeToolDetail()">
   <div style="background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:26px">
     <div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="btn small gray" onclick="closeToolDetail()">✕ 关闭</button></div>
     <div id="toolModalBody"></div>
   </div>
 </div>
 
-<div id="previewBar" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#1e293b;color:#fff;padding:12px 20px;gap:12px;align-items:center;justify-content:center;font-size:14px;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.2)">
+<div id="previewBar" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#1e293b;color:#fff;padding:12px 20px;align-items:center;justify-content:center;font-size:14px;flex-wrap:wrap;box-shadow:0 -4px 16px rgba(0,0,0,.2)">
   <span id="previewInfo">👁 预览模式</span>
   <button class="btn small" onclick="openAdmin()">返回后台</button>
   <button class="btn small" onclick="publishFromPreview()">🚀 立即发布</button>
@@ -489,415 +508,64 @@ const LS_AUTH  = "rdtools_admin_auth";
 // 默认工具
 /*TOOLS_START*/
 const defaultTools = [
-  {
-    "icon": "🖥️",
-    "name": "向日葵远程控制精简版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "21.58 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "向日葵远程控制精简版，轻量远控，适合现场远程维护。",
-    "url": "https://pinco.seewo.com/s/bed632319faa4d41a2c89941f2f34430"
-  },
-  {
-    "icon": "🖥️",
-    "name": "向日葵远程控制完整版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "153.58 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "向日葵远程控制完整版，功能齐全的远程桌面与文件传输。",
-    "url": "https://pinco.seewo.com/s/8f8f6e8256474879b09187e3b52a56ad"
-  },
-  {
-    "icon": "📱",
-    "name": "uu远程精简版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "55.48 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "uu 远程精简版，手机/电脑远程控制，免复杂配置。",
-    "url": "https://pinco.seewo.com/s/c52122630cb640f49b1026137f7b8f4f"
-  },
-  {
-    "icon": "🔗",
-    "name": "连连控精简版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "33.82 MB",
-    "date": "2026-12-03",
-    "star": 4.3,
-    "desc": "连连控精简版，跨设备远程协助与桌面控制。",
-    "url": "https://rodgersnow.lanzoul.com/icU6A43audja"
-  },
-  {
-    "icon": "🖥️",
-    "name": "ToDesk 精简版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "16.37 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "ToDesk 精简版，低延迟远程控制，适合售后运维。",
-    "url": "https://pinco.seewo.com/s/df869a39b32a4c61afb91b5f212c26db"
-  },
-  {
-    "icon": "🖥️",
-    "name": "ToDesk 完整版",
-    "cat": "远程控制",
-    "ver": "最新",
-    "size": "178.08 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "ToDesk 完整版，含全部高级功能的远程桌面客户端。",
-    "url": "https://pinco.seewo.com/s/a556605b4284417faf92f5aebd3a603c"
-  },
-  {
-    "icon": "💿",
-    "name": "FirPE 1.9.3",
-    "cat": "系统维护",
-    "ver": "1.9.3",
-    "size": "1.16 GB",
-    "date": "2026-12-03",
-    "star": 4.7,
-    "desc": "由蔷薇技术提供，经典 WinPE 维护工具箱，装机/维修必备。",
-    "url": "https://pinco.seewo.com/s/ddc1ece33f42487bb9ba94916346875d"
-  },
-  {
-    "icon": "💿",
-    "name": "FirPE 1.9.1",
-    "cat": "系统维护",
-    "ver": "1.9.1",
-    "size": "916.61 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "由蔷薇技术提供，FirPE 旧稳定版，兼容老机器。",
-    "url": "https://pinco.seewo.com/s/30b70d6635bc4700a86586a0fee68e01"
-  },
-  {
-    "icon": "🧰",
-    "name": "EasyRC 完整离线版",
-    "cat": "系统维护",
-    "ver": "离线版",
-    "size": "1015.62 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "由蔷薇技术提供，EasyRC 远程维护完整离线工具箱。",
-    "url": "https://pinco.seewo.com/s/5e740a99309943d7a4cabead348615bb"
-  },
-  {
-    "icon": "🔧",
-    "name": "iVentoy",
-    "cat": "系统维护",
-    "ver": "最新",
-    "size": "20.89 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "由蔷薇技术提供，Ventoy 式多 ISO 启动 U 盘制作工具。",
-    "url": "https://pinco.seewo.com/s/d274be10949c4ed1806ef211a4d0447d"
-  },
-  {
-    "icon": "🖧",
-    "name": "驱动总裁",
-    "cat": "系统维护",
-    "ver": "官网",
-    "size": "官网",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "跳转驱动总裁官网下载，一键安装/更新硬件驱动。",
-    "url": "https://www.sysceo.com/"
-  },
-  {
-    "icon": "🖧",
-    "name": "驱动总裁在线版",
-    "cat": "系统维护",
-    "ver": "在线版",
-    "size": "26.48 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "驱动总裁 OL 在线版，联网自动匹配驱动。",
-    "url": "https://pinco.seewo.com/s/6a0d614f98294087b09a369229ad2916"
-  },
-  {
-    "icon": "🧰",
-    "name": "图吧工具箱",
-    "cat": "系统维护",
-    "ver": "v1.93",
-    "size": "206.91 MB",
-    "date": "2026-12-03",
-    "star": 4.7,
-    "desc": "硬件检测工具合集，CPU/显卡/硬盘/屏幕检测一站式。",
-    "url": "https://pinco.seewo.com/s/d45b113b45a3493ebd86baab353cca0f"
-  },
-  {
-    "icon": "💽",
-    "name": "DiskGenius",
-    "cat": "系统维护",
-    "ver": "官网",
-    "size": "官网",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "跳转 DiskGenius 官网下载，分区、磁盘管理与数据恢复。",
-    "url": "https://www.diskgenius.cn/"
-  },
-  {
-    "icon": "📶",
-    "name": "360 宽带测速（360kdcs）",
-    "cat": "系统维护",
-    "ver": "最新",
-    "size": "4.92 MB",
-    "date": "2026-12-03",
-    "star": 4.2,
-    "desc": "360kdcs 宽带测速工具，测上行下行带宽。",
-    "url": "https://pinco.seewo.com/s/72bb74f3bb8943c18abf5172d0ca2b45"
-  },
-  {
-    "icon": "📹",
-    "name": "海康设备网络搜索",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "68.66 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "海康设备网络搜索工具，局域网搜索并配置摄像机/录像机。",
-    "url": "https://pinco.seewo.com/s/3c9412f86b45499b864e51b856277150"
-  },
-  {
-    "icon": "📹",
-    "name": "海康交付助手",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "111.01 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "集成 SADP 功能，海康项目交付与设备批量配置助手。",
-    "url": "https://pinco.seewo.com/s/4adeb67a87ca43268e287407fcf0d473"
-  },
-  {
-    "icon": "🔑",
-    "name": "海康400密码重置助手",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "25.85 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "海康设备 400 密码重置助手，忘记密码时恢复设备访问。",
-    "url": "https://pinco.seewo.com/s/282638e478664e3dbab8c10c2964d610"
-  },
-  {
-    "icon": "🖥️",
-    "name": "iVMS-4200",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "294.57 MB",
-    "date": "2026-12-03",
-    "star": 4.7,
-    "desc": "海康 iVMS-4200 系列视频监控管理客户端。",
-    "url": "https://pinco.seewo.com/s/65d6d006bef240fb9863fb4e97d06d42"
-  },
-  {
-    "icon": "☁️",
-    "name": "海康互联",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "494.62 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "海康互联电脑端，云平台远程预览与设备管理。",
-    "url": "https://pinco.seewo.com/s/57232af7f9f64f819f11e0c79d59f28d"
-  },
-  {
-    "icon": "📷",
-    "name": "EzvizStudioSetups",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "65.54 MB",
-    "date": "2026-12-03",
-    "star": 4.3,
-    "desc": "萤石 Ezviz Studio 电脑客户端安装包。",
-    "url": "https://pinco.seewo.com/s/42fe468931af4440824cc85ba0d3df39"
-  },
-  {
-    "icon": "⚙️",
-    "name": "ConfigTool（易安装电脑版）",
-    "cat": "监控客户端",
-    "ver": "易安装",
-    "size": "34.34 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "海康 ConfigTool 设备配置工具，易安装电脑版。",
-    "url": "https://pinco.seewo.com/s/6f95afe852a94a5e945659c6a0bf06ff"
-  },
-  {
-    "icon": "🖥️",
-    "name": "SmartPSS+Plus",
-    "cat": "监控客户端",
-    "ver": "Plus",
-    "size": "227.82 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "SmartPSS+Plus 视频监控综合管理平台客户端。",
-    "url": "https://pinco.seewo.com/s/cd0f6b3c38e84f17bb51fbfbd0aec39b"
-  },
-  {
-    "icon": "☁️",
-    "name": "大华云联（电脑端）",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "336.31 MB",
-    "date": "2026-12-03",
-    "star": 4.5,
-    "desc": "大华云联电脑端，大华设备云远程预览与管理。",
-    "url": "https://pinco.seewo.com/s/62f55d81028845168c420b4f8464f62e"
-  },
-  {
-    "icon": "🔧",
-    "name": "EZTools 3.0",
-    "cat": "监控客户端",
-    "ver": "v1.0",
-    "size": "114.13",
-    "date": "2026-12-21",
-    "star": 4.5,
-    "url": "https://pinco.seewo.com/s/1afa11e335954fea84b52fec1d62d43d#打开链接，下载我所分享的文件吧",
-    "desc": "EZTools 3.0是一个通用工具集，针对大批量不同型号的设备（如IPC、NVR、显控设备等）管理"
-  },
-  {
-    "icon": "🖥️",
-    "name": "EZStation",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "148.75 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "EZStation 视频管理软件，大华系监控客户端。",
-    "url": "https://pinco.seewo.com/s/f84e742f778f43b8a697806b8d3b017b"
-  },
-  {
-    "icon": "🖥️",
-    "name": "VMS-6100_x64",
-    "cat": "监控客户端",
-    "ver": "x64",
-    "size": "176.89 MB",
-    "date": "2026-12-03",
-    "star": 4.3,
-    "desc": "VMS-6100 64 位视频管理客户端。",
-    "url": "https://pinco.seewo.com/s/8d53e8379f9c411db4ff93f313c3893d"
-  },
-  {
-    "icon": "📹",
-    "name": "Seetong_x32",
-    "cat": "监控客户端",
-    "ver": "x32",
-    "size": "72.96 MB",
-    "date": "2026-12-03",
-    "star": 4.2,
-    "desc": "Seetong 32 位监控客户端。",
-    "url": "https://pinco.seewo.com/s/3c71661748c64ad5901d214029db8618"
-  },
-  {
-    "icon": "📹",
-    "name": "Seetong_x64",
-    "cat": "监控客户端",
-    "ver": "x64",
-    "size": "59.45 MB",
-    "date": "2026-12-03",
-    "star": 4.2,
-    "desc": "Seetong 64 位监控客户端。",
-    "url": "https://pinco.seewo.com/s/7fd7c62e56ba4409b4efcc92f75fc51f"
-  },
-  {
-    "icon": "🌐",
-    "name": "水星安防系统",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "172.04 MB",
-    "date": "2026-12-03",
-    "star": 4.3,
-    "desc": "水星安防系统电脑客户端，水星摄像机/NVR 管理。",
-    "url": "https://pinco.seewo.com/s/11d3cde493534264a29324a503c1f38d"
-  },
-  {
-    "icon": "📡",
-    "name": "TP-LINK 物联客户端",
-    "cat": "监控客户端",
-    "ver": "最新",
-    "size": "300.99 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "TP-LINK 物联电脑客户端，TP 摄像头/录像机远程管理。",
-    "url": "https://pinco.seewo.com/s/b2ed6ca1abb2487faca3fc6b110a5840"
-  },
-  {
-    "icon": "🔍",
-    "name": "Wireshark 64位",
-    "cat": "网络工具",
-    "ver": "64位",
-    "size": "82.37 MB",
-    "date": "2026-12-03",
-    "star": 4.6,
-    "desc": "网络抓包分析工具 Wireshark 64 位，协议排障必备。",
-    "url": "https://pinco.seewo.com/s/71499ec9d5bb499bba3889ba83eaf321"
-  },
-  {
-    "icon": "🔎",
-    "name": "科来 IP/MAC 地址扫描器",
-    "cat": "网络工具",
-    "ver": "最新",
-    "size": "93.99 MB",
-    "date": "2026-12-03",
-    "star": 4.4,
-    "desc": "科来 IP/MAC 地址扫描器，局域网设备快速盘点。",
-    "url": "https://pinco.seewo.com/s/128282f61ec940c4a02eca539c7df518"
-  }
+  {icon:"🖥️",name:"向日葵远程控制精简版",cat:"远程控制",ver:"最新",size:"21.58 MB",date:"2026-12-03",star:4.6,desc:"向日葵远程控制精简版，轻量远控，适合现场远程维护。",url:"https://pinco.seewo.com/s/bed632319faa4d41a2c89941f2f34430"},
+  {icon:"🖥️",name:"向日葵远程控制完整版",cat:"远程控制",ver:"最新",size:"153.58 MB",date:"2026-12-03",star:4.6,desc:"向日葵远程控制完整版，功能齐全的远程桌面与文件传输。",url:"https://pinco.seewo.com/s/8f8f6e8256474879b09187e3b52a56ad"},
+  {icon:"📱",name:"uu远程精简版",cat:"远程控制",ver:"最新",size:"55.48 MB",date:"2026-12-03",star:4.4,desc:"uu 远程精简版，手机/电脑远程控制，免复杂配置。",url:"https://pinco.seewo.com/s/c52122630cb640f49b1026137f7b8f4f"},
+  {icon:"🔗",name:"连连控精简版",cat:"远程控制",ver:"最新",size:"33.82 MB",date:"2026-12-03",star:4.3,desc:"连连控精简版，跨设备远程协助与桌面控制。",url:"https://rodgersnow.lanzoul.com/icU6A43audja"},
+  {icon:"🖥️",name:"ToDesk 精简版",cat:"远程控制",ver:"最新",size:"16.37 MB",date:"2026-12-03",star:4.5,desc:"ToDesk 精简版，低延迟远程控制，适合售后运维。",url:"https://pinco.seewo.com/s/df869a39b32a4c61afb91b5f212c26db"},
+  {icon:"🖥️",name:"ToDesk 完整版",cat:"远程控制",ver:"最新",size:"178.08 MB",date:"2026-12-03",star:4.5,desc:"ToDesk 完整版，含全部高级功能的远程桌面客户端。",url:"https://pinco.seewo.com/s/a556605b4284417faf92f5aebd3a603c"},
+  {icon:"💿",name:"FirPE 1.9.3",cat:"系统维护",ver:"1.9.3",size:"1.16 GB",date:"2026-12-03",star:4.7,desc:"由蔷薇技术提供，经典 WinPE 维护工具箱，装机/维修必备。",url:"https://pinco.seewo.com/s/ddc1ece33f42487bb9ba94916346875d"},
+  {icon:"💿",name:"FirPE 1.9.1",cat:"系统维护",ver:"1.9.1",size:"916.61 MB",date:"2026-12-03",star:4.6,desc:"由蔷薇技术提供，FirPE 旧稳定版，兼容老机器。",url:"https://pinco.seewo.com/s/30b70d6635bc4700a86586a0fee68e01"},
+  {icon:"🧰",name:"EasyRC 完整离线版",cat:"系统维护",ver:"离线版",size:"1015.62 MB",date:"2026-12-03",star:4.6,desc:"由蔷薇技术提供，EasyRC 远程维护完整离线工具箱。",url:"https://pinco.seewo.com/s/5e740a99309943d7a4cabead348615bb"},
+  {icon:"🔧",name:"iVentoy",cat:"系统维护",ver:"最新",size:"20.89 MB",date:"2026-12-03",star:4.5,desc:"由蔷薇技术提供，Ventoy 式多 ISO 启动 U 盘制作工具。",url:"https://pinco.seewo.com/s/d274be10949c4ed1806ef211a4d0447d"},
+  {icon:"🖧",name:"驱动总裁",cat:"系统维护",ver:"官网",size:"官网",date:"2026-12-03",star:4.4,desc:"跳转驱动总裁官网下载，一键安装/更新硬件驱动。",url:"https://www.sysceo.com/"},
+  {icon:"🖧",name:"驱动总裁在线版",cat:"系统维护",ver:"在线版",size:"26.48 MB",date:"2026-12-03",star:4.4,desc:"驱动总裁 OL 在线版，联网自动匹配驱动。",url:"https://pinco.seewo.com/s/6a0d614f98294087b09a369229ad2916"},
+  {icon:"🧰",name:"图吧工具箱",cat:"系统维护",ver:"v1.93",size:"206.91 MB",date:"2026-12-03",star:4.7,desc:"硬件检测工具合集，CPU/显卡/硬盘/屏幕检测一站式。",url:"https://pinco.seewo.com/s/d45b113b45a3493ebd86baab353cca0f"},
+  {icon:"💽",name:"DiskGenius",cat:"系统维护",ver:"官网",size:"官网",date:"2026-12-03",star:4.6,desc:"跳转 DiskGenius 官网下载，分区、磁盘管理与数据恢复。",url:"https://www.diskgenius.cn/"},
+  {icon:"📶",name:"360 宽带测速（360kdcs）",cat:"系统维护",ver:"最新",size:"4.92 MB",date:"2026-12-03",star:4.2,desc:"360kdcs 宽带测速工具，测上行下行带宽。",url:"https://pinco.seewo.com/s/72bb74f3bb8943c18abf5172d0ca2b45"},
+  {icon:"📹",name:"海康设备网络搜索",cat:"监控客户端",ver:"最新",size:"68.66 MB",date:"2026-12-03",star:4.6,desc:"海康设备网络搜索工具，局域网搜索并配置摄像机/录像机。",url:"https://pinco.seewo.com/s/3c9412f86b45499b864e51b856277150"},
+  {icon:"📹",name:"海康交付助手",cat:"监控客户端",ver:"最新",size:"111.01 MB",date:"2026-12-03",star:4.6,desc:"集成 SADP 功能，海康项目交付与设备批量配置助手。",url:"https://pinco.seewo.com/s/4adeb67a87ca43268e287407fcf0d473"},
+  {icon:"🔑",name:"海康400密码重置助手",cat:"监控客户端",ver:"最新",size:"25.85 MB",date:"2026-12-03",star:4.5,desc:"海康设备 400 密码重置助手，忘记密码时恢复设备访问。",url:"https://pinco.seewo.com/s/282638e478664e3dbab8c10c2964d610"},
+  {icon:"🖥️",name:"iVMS-4200",cat:"监控客户端",ver:"最新",size:"294.57 MB",date:"2026-12-03",star:4.7,desc:"海康 iVMS-4200 系列视频监控管理客户端。",url:"https://pinco.seewo.com/s/65d6d006bef240fb9863fb4e97d06d42"},
+  {icon:"☁️",name:"海康互联",cat:"监控客户端",ver:"最新",size:"494.62 MB",date:"2026-12-03",star:4.6,desc:"海康互联电脑端，云平台远程预览与设备管理。",url:"https://pinco.seewo.com/s/57232af7f9f64f819f11e0c79d59f28d"},
+  {icon:"📷",name:"EzvizStudioSetups",cat:"监控客户端",ver:"最新",size:"65.54 MB",date:"2026-12-03",star:4.3,desc:"萤石 Ezviz Studio 电脑客户端安装包。",url:"https://pinco.seewo.com/s/42fe468931af4440824cc85ba0d3df39"},
+  {icon:"⚙️",name:"ConfigTool（易安装电脑版）",cat:"监控客户端",ver:"易安装",size:"34.34 MB",date:"2026-12-03",star:4.5,desc:"海康 ConfigTool 设备配置工具，易安装电脑版。",url:"https://pinco.seewo.com/s/6f95afe852a94a5e945659c6a0bf06ff"},
+  {icon:"🖥️",name:"SmartPSS+Plus",cat:"监控客户端",ver:"Plus",size:"227.82 MB",date:"2026-12-03",star:4.4,desc:"SmartPSS+Plus 视频监控综合管理平台客户端。",url:"https://pinco.seewo.com/s/cd0f6b3c38e84f17bb51fbfbd0aec39b"},
+  {icon:"☁️",name:"大华云联（电脑端）",cat:"监控客户端",ver:"最新",size:"336.31 MB",date:"2026-12-03",star:4.5,desc:"大华云联电脑端，大华设备云远程预览与管理。",url:"https://pinco.seewo.com/s/62f55d81028845168c420b4f8464f62e"},
+  {icon:"🖥️",name:"EZStation",cat:"监控客户端",ver:"最新",size:"148.75 MB",date:"2026-12-03",star:4.4,desc:"EZStation 视频管理软件，大华系监控客户端。",url:"https://pinco.seewo.com/s/f84e742f778f43b8a697806b8d3b017b"},
+  {icon:"🖥️",name:"VMS-6100_x64",cat:"监控客户端",ver:"x64",size:"176.89 MB",date:"2026-12-03",star:4.3,desc:"VMS-6100 64 位视频管理客户端。",url:"https://pinco.seewo.com/s/8d53e8379f9c411db4ff93f313c3893d"},
+  {icon:"📹",name:"Seetong_x32",cat:"监控客户端",ver:"x32",size:"72.96 MB",date:"2026-12-03",star:4.2,desc:"Seetong 32 位监控客户端。",url:"https://pinco.seewo.com/s/3c71661748c64ad5901d214029db8618"},
+  {icon:"📹",name:"Seetong_x64",cat:"监控客户端",ver:"x64",size:"59.45 MB",date:"2026-12-03",star:4.2,desc:"Seetong 64 位监控客户端。",url:"https://pinco.seewo.com/s/7fd7c62e56ba4409b4efcc92f75fc51f"},
+  {icon:"🌐",name:"水星安防系统",cat:"监控客户端",ver:"最新",size:"172.04 MB",date:"2026-12-03",star:4.3,desc:"水星安防系统电脑客户端，水星摄像机/NVR 管理。",url:"https://pinco.seewo.com/s/11d3cde493534264a29324a503c1f38d"},
+  {icon:"📡",name:"TP-LINK 物联客户端",cat:"监控客户端",ver:"最新",size:"300.99 MB",date:"2026-12-03",star:4.4,desc:"TP-LINK 物联电脑客户端，TP 摄像头/录像机远程管理。",url:"https://pinco.seewo.com/s/b2ed6ca1abb2487faca3fc6b110a5840"},
+  {icon:"🔍",name:"Wireshark 64位",cat:"网络工具",ver:"64位",size:"82.37 MB",date:"2026-12-03",star:4.6,desc:"网络抓包分析工具 Wireshark 64 位，协议排障必备。",url:"https://pinco.seewo.com/s/71499ec9d5bb499bba3889ba83eaf321"},
+  {icon:"🔎",name:"科来 IP/MAC 地址扫描器",cat:"网络工具",ver:"最新",size:"93.99 MB",date:"2026-12-03",star:4.4,desc:"科来 IP/MAC 地址扫描器，局域网设备快速盘点。",url:"https://pinco.seewo.com/s/128282f61ec940c4a02eca539c7df518"}
 ];
 /*TOOLS_END*/
 
 // 默认分类（顺序即前台显示顺序）
 /*CATS_START*/
 const defaultCats = [
-  {
-    "icon": "🖥️",
-    "name": "远程控制",
-    "desc": "向日葵 / ToDesk / uu / 连连控"
-  },
-  {
-    "icon": "🧰",
-    "name": "系统维护",
-    "desc": "PE / 驱动 / 分区 / 测速"
-  },
-  {
-    "icon": "📹",
-    "name": "监控客户端",
-    "desc": "海康 / 大华 / 萤石 / TP 客户端"
-  },
-  {
-    "icon": "🌐",
-    "name": "网络工具",
-    "desc": "IP / 子网 / 端口 / 测速"
-  }
+  {icon:"🖥️",name:"远程控制",desc:"向日葵 / ToDesk / uu / 连连控"},
+  {icon:"🧰",name:"系统维护",desc:"PE / 驱动 / 分区 / 测速"},
+  {icon:"📹",name:"监控客户端",desc:"海康 / 大华 / 萤石 / TP 客户端"},
+  {icon:"🌐",name:"网络工具",desc:"IP / 子网 / 端口 / 测速"}
 ];
 /*CATS_END*/
 
 // 站点设置（后台"站点设置"页可改，随发布写回仓库）
 /*SITE_START*/
 const defaultSite = {
-  "rev": 3,
-  "name": "弱电工具库",
-  "docTitle": "弱电工具库 - 弱电工程师专用工具下载站 | 远程控制·系统维护·监控客户端",
-  "heroTitle": "弱电工程师的随身工具箱",
-  "heroSub": "远程控制 · 系统维护 · 监控客户端 · 工程计算，软件与工具一站下载",
-  "heroNote": "服务器由尧提供维护",
-  "contactLines": [
-    "邮箱：yaoqpmz@qq.com",
-    "抖音号：70051312055",
-    "投稿/合作：留言后台"
-  ],
-  "footCopy": "⚠️ 免责声明：本站工具仅供弱电技术学习交流使用，请使用合法原版软件，版权归原作者所有，请勿商用侵权。<br>© 2026 弱电工具库 2.5 · 服务器由尧提供维护 · 2026.12.03 更新",
-  "ann": "",
-  "annOn": false
+  rev: 3,
+  name: "弱电工具库",
+  docTitle: "弱电工具库 - 弱电工程师专用工具下载站 | 远程控制·系统维护·监控客户端",
+  heroTitle: "弱电工程师的随身工具箱",
+  heroSub: "远程控制 · 系统维护 · 监控客户端 · 工程计算，软件与工具一站下载",
+  heroNote: "服务器由尧提供维护",
+  contactLines: ["邮箱：yaoqpmz@qq.com", "抖音号：70051312055", "投稿/合作：留言后台"],
+  footCopy: "⚠️ 免责声明：本站工具仅供弱电技术学习交流使用，请使用合法原版软件，版权归原作者所有，请勿商用侵权。<br>© 2026 弱电工具库 2.5 · 服务器由尧提供维护 · 2026.12.03 更新",
+  ann: "",
+  annOn: false
 };
 /*SITE_END*/
 
@@ -1050,7 +718,8 @@ function renderCats(){
 }
 
 // ---- 搜索：支持多关键词空格分隔、中英文大小写不敏感、去标点子串命中 ----
-function normalize(s){ return (s||"").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,""); }
+// 去空白与中英文标点/符号（用字符区间写法，兼容老浏览器，等价于 \p{P}\p{S}）
+function normalize(s){ return (s||"").toLowerCase().replace(/[\s!-\/:-@\[-`{-~\u2000-\u206f\u3000-\u303f\uff00-\uffef]+/g,""); }
 // 常见别名 / 简称 / 英文品牌 → 命中词，提升简称、品牌别名搜索命中率（双向）
 const ALIASES = {
   "向日葵":["sunlogin","远程控制","远控"],
